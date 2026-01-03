@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}بازی‌های کوچک و چالش‌ها{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <div class="flex flex-col gap-2">
+        <h2 class="text-3xl md:text-4xl font-black text-white leading-tight">بازی‌های کوچک و چالش‌ها</h2>
+        <p class="text-text-secondary text-base font-normal max-w-2xl">فضایی برای تمرکز، آرامش و تقویت ذهن دور از هیاهوی روزمره.</p>
+    </div>
+    <div class="flex items-center gap-2 bg-[#192f33] px-3 py-1.5 rounded-full border border-[#234248]">
+        <span class="size-2 rounded-full bg-green-500 animate-pulse"></span>
+        <span class="text-xs font-medium text-gray-300">وضعیت تمرکز: فعال</span>
+    </div>
+</div>
+
+
+
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Game Grid -->
+    <section class="lg:col-span-2 flex flex-col gap-6">
+        <div class="flex items-center justify-between">
+            <h3 class="text-xl font-bold text-white">کتابخانه بازی‌ها</h3>
+            <div class="flex gap-2">
+                <button class="px-3 py-1.5 text-sm rounded-lg bg-primary text-black font-medium">همه</button>
+                <button class="px-3 py-1.5 text-sm rounded-lg hover:bg-[#234248] text-text-secondary transition-colors">تمرکز</button>
+                <button class="px-3 py-1.5 text-sm rounded-lg hover:bg-[#234248] text-text-secondary transition-colors">حافظه</button>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Game Card: Memory -->
+            <a href="{% url 'games:play' 'memory' %}" class="group bg-[#192f33] hover:bg-[#234248] border border-[#234248] hover:border-primary/50 p-5 rounded-xl transition-all cursor-pointer">
+                <div class="h-24 w-full rounded-lg overflow-hidden mb-4 bg-[#000]"><img class="w-full h-full object-cover" src="{% static 'games/screen.svg' %}" alt="بازی حافظه" loading="lazy"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <div class="size-10 rounded-lg bg-[#101f22] flex items-center justify-center text-white group-hover:bg-purple-600 group-hover:scale-110 transition-all duration-300">
+                        <span class="material-symbols-outlined">memory</span>
+                    </div>
+                    <span class="bg-[#101f22] text-xs text-text-secondary px-2 py-1 rounded border border-[#234248]">۵ دقیقه</span>
+                </div>
+                <h4 class="text-white font-bold text-lg mb-1">بازی حافظه</h4>
+                <p class="text-sm text-text-secondary mb-4 line-clamp-2">به خاطر سپردن مکان کارت‌ها و یافتن جفت‌ها برای تقویت حافظه کوتاه مدت.</p>
+                <div class="w-full bg-[#101f22] rounded-full h-1.5 mb-2 overflow-hidden">
+                    <div class="bg-purple-600 h-1.5 rounded-full" style="width: {% if best_scores.memory %}{{ best_scores.memory }}%{% else %}0%{% endif %}"></div>
+                </div>
+                <div class="flex justify-between text-xs text-text-secondary">
+                    <span>رکورد شما</span>
+                    <span>{% if best_scores.memory %}{{ best_scores.memory }}{% else %}۰{% endif %}</span>
+                </div>
+            </a>
+            
+            <!-- Game Card: Math -->
+            <a href="{% url 'games:play' 'math' %}" class="group bg-[#192f33] hover:bg-[#234248] border border-[#234248] hover:border-primary/50 p-5 rounded-xl transition-all cursor-pointer">
+                <div class="h-24 w-full rounded-lg overflow-hidden mb-4 bg-[#000]"><img class="w-full h-full object-cover" src="{% static 'games/screen.svg' %}" alt="بازی ریاضی" loading="lazy"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <div class="size-10 rounded-lg bg-[#101f22] flex items-center justify-center text-white group-hover:bg-orange-600 group-hover:scale-110 transition-all duration-300">
+                        <span class="material-symbols-outlined">calculate</span>
+                    </div>
+                    <span class="bg-[#101f22] text-xs text-text-secondary px-2 py-1 rounded border border-[#234248]">۸ دقیقه</span>
+                </div>
+                <h4 class="text-white font-bold text-lg mb-1">محاسبات سریع</h4>
+                <p class="text-sm text-text-secondary mb-4 line-clamp-2">جمع و تفریق سرعتی برای فعال نگه‌داشتن نیمکره چپ مغز.</p>
+                <div class="w-full bg-[#101f22] rounded-full h-1.5 mb-2 overflow-hidden">
+                    <div class="bg-orange-600 h-1.5 rounded-full" style="width: {% if best_scores.math %}{{ best_scores.math }}%{% else %}0%{% endif %}"></div>
+                </div>
+                <div class="flex justify-between text-xs text-text-secondary">
+                    <span>رکورد شما</span>
+                    <span>{% if best_scores.math %}{{ best_scores.math }}{% else %}۰{% endif %}</span>
+                </div>
+            </a>
+
+            <!-- Game Card: Word -->
+            <a href="{% url 'games:play' 'word' %}" class="group bg-[#192f33] hover:bg-[#234248] border border-[#234248] hover:border-primary/50 p-5 rounded-xl transition-all cursor-pointer">
+                <div class="h-24 w-full rounded-lg overflow-hidden mb-4 bg-[#000]"><img class="w-full h-full object-cover" src="{% static 'games/screen.svg' %}" alt="بازی کلمات" loading="lazy"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <div class="size-10 rounded-lg bg-[#101f22] flex items-center justify-center text-white group-hover:bg-blue-600 group-hover:scale-110 transition-all duration-300">
+                        <span class="material-symbols-outlined">edit_note</span>
+                    </div>
+                    <span class="bg-[#101f22] text-xs text-text-secondary px-2 py-1 rounded border border-[#234248]">۱۰ دقیقه</span>
+                </div>
+                <h4 class="text-white font-bold text-lg mb-1">بازی کلمات</h4>
+                <p class="text-sm text-text-secondary mb-4 line-clamp-2">حدس کلمات به‌هم‌ریخته برای تقویت دایره واژگان.</p>
+                <div class="w-full bg-[#101f22] rounded-full h-1.5 mb-2 overflow-hidden">
+                    <div class="bg-blue-600 h-1.5 rounded-full" style="width: {% if best_scores.word %}{{ best_scores.word }}%{% else %}0%{% endif %}"></div>
+                </div>
+                <div class="flex justify-between text-xs text-text-secondary">
+                    <span>رکورد شما</span>
+                    <span>{% if best_scores.word %}{{ best_scores.word }}{% else %}۰{% endif %}</span>
+                </div>
+            </a>
+
+            <!-- Game Card: Puzzle -->
+            <a href="{% url 'games:play' 'puzzle' %}" class="group bg-[#192f33] hover:bg-[#234248] border border-[#234248] hover:border-primary/50 p-5 rounded-xl transition-all cursor-pointer">
+                <div class="h-24 w-full rounded-lg overflow-hidden mb-4 bg-[#000]"><img class="w-full h-full object-cover" src="{% static 'games/screen.svg' %}" alt="پازل لغزشی" loading="lazy"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <div class="size-10 rounded-lg bg-[#101f22] flex items-center justify-center text-white group-hover:bg-teal-600 group-hover:scale-110 transition-all duration-300">
+                        <span class="material-symbols-outlined">extension</span>
+                    </div>
+                    <span class="bg-[#101f22] text-xs text-text-secondary px-2 py-1 rounded border border-[#234248]">۱۲ دقیقه</span>
+                </div>
+                <h4 class="text-white font-bold text-lg mb-1">پازل لغزشی</h4>
+                <p class="text-sm text-text-secondary mb-4 line-clamp-2">مرتب‌سازی اعداد با حرکت دادن خانه‌ها.</p>
+                <div class="w-full bg-[#101f22] rounded-full h-1.5 mb-2 overflow-hidden">
+                    <div class="bg-teal-600 h-1.5 rounded-full" style="width: {% if best_scores.puzzle %}{{ best_scores.puzzle }}%{% else %}0%{% endif %}"></div>
+                </div>
+                <div class="flex justify-between text-xs text-text-secondary">
+                    <span>رکورد شما</span>
+                    <span>{% if best_scores.puzzle %}{{ best_scores.puzzle }}{% else %}۰{% endif %}</span>
+                </div>
+            </a>
+
+            <!-- Game Card: Focus -->
+            <a href="{% url 'games:play' 'focus' %}" class="group bg-[#192f33] hover:bg-[#234248] border border-[#234248] hover:border-primary/50 p-5 rounded-xl transition-all cursor-pointer">
+                <div class="h-24 w-full rounded-lg overflow-hidden mb-4 bg-[#000]"><img class="w-full h-full object-cover" src="{% static 'games/screen.svg' %}" alt="تمرکز و واکنش" loading="lazy"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <div class="size-10 rounded-lg bg-[#101f22] flex items-center justify-center text-white group-hover:bg-red-600 group-hover:scale-110 transition-all duration-300">
+                        <span class="material-symbols-outlined">center_focus_strong</span>
+                    </div>
+                    <span class="bg-[#101f22] text-xs text-text-secondary px-2 py-1 rounded border border-[#234248]">۳ دقیقه</span>
+                </div>
+                <h4 class="text-white font-bold text-lg mb-1">تمرکز و واکنش</h4>
+                <p class="text-sm text-text-secondary mb-4 line-clamp-2">تست سرعت واکنش در لحظه تغییر رنگ.</p>
+                <div class="w-full bg-[#101f22] rounded-full h-1.5 mb-2 overflow-hidden">
+                    <div class="bg-red-600 h-1.5 rounded-full" style="width: {% if best_scores.focus %}{{ best_scores.focus }}%{% else %}0%{% endif %}"></div>
+                </div>
+                <div class="flex justify-between text-xs text-text-secondary">
+                    <span>رکورد شما</span>
+                    <span>{% if best_scores.focus %}{{ best_scores.focus }}{% else %}۰{% endif %}</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Sidebar: Leaderboard & Motivation -->
+    <aside class="flex flex-col gap-6">
+        <!-- Daily Quote / Tip -->
+        <div class="bg-gradient-to-br from-[#1e232e] to-[#111621] border border-[#234248] rounded-xl p-6 relative overflow-hidden">
+            <span class="material-symbols-outlined absolute top-4 left-4 text-[#234248]/50 text-6xl -rotate-12 select-none">format_quote</span>
+            <h4 class="text-white font-bold mb-2 relative z-10">سخن روز</h4>
+            <p class="text-text-secondary text-sm leading-relaxed italic relative z-10">
+                "موفقیت مجموعه‌ای از تلاش‌های کوچک است که هر روز تکرار می‌شوند."
+            </p>
+            <div class="mt-4 flex items-center gap-2">
+                <div class="h-px bg-[#234248] flex-1"></div>
+                <span class="text-xs text-gray-500 uppercase tracking-widest">رابرت کالیر</span>
+            </div>
+        </div>
+    </aside>
+</div>
+{% endblock %}
+

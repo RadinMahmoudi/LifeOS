@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="{% if user_profile and user_profile.dark_mode %}dark{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}داشبورد شخصی{% endblock %}</title>
+    
+    <!-- Fonts: Manrope for numbers/English, Vazirmatn for Persian -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet"/>
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#11b4d4",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101f22",
+                        "card-dark": "#192f33",
+                        "card-hover": "#234248",
+                        "text-secondary": "#92c0c9",
+                        "border-dark": "#234248",
+                    },
+                    fontFamily: {
+                        "display": ["Vazirmatn", "Manrope", "sans-serif"],
+                        "body": ["Vazirmatn", "Manrope", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    
+    <style>
+        /* Custom scrollbar for dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101f22; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #234248; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #11b4d4; 
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden antialiased selection:bg-primary/30 selection:text-primary">
+
+
+    {% block content_wrapper %}
+    <div class="flex h-screen w-full flex-row overflow-hidden">
+        {% if user.is_authenticated %}
+        <!-- Sidebar (Right Aligned due to RTL) -->
+        <aside class="hidden w-72 flex-col justify-between border-l border-[#234248] bg-[#111f22] p-6 lg:flex overflow-y-auto">
+            <div class="flex flex-col gap-8">
+                <!-- User Profile -->
+                <div class="flex items-center gap-4">
+                    {% if user_profile and user_profile.avatar %}
+                    <div class="relative size-12 shrink-0 overflow-hidden rounded-full border-2 border-[#234248]">
+                        <img class="h-full w-full object-cover" src="{{ user_profile.avatar.url }}" alt="Profile picture"/>
+                    </div>
+                    {% else %}
+                    <div class="relative size-12 shrink-0 overflow-hidden rounded-full border-2 border-[#234248] bg-primary/20 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary">person</span>
+                    </div>
+                    {% endif %}
+                    <div class="flex flex-col">
+                        <h1 class="text-base font-bold text-white leading-tight">
+                            {% if user_profile and user_profile.first_name_fa %}
+                                {{ user_profile.first_name_fa }}
+                            {% else %}
+                                {{ user.username }}
+                            {% endif %}
+                        </h1>
+                        <p class="text-xs font-medium text-text-secondary">سیستم زندگی v2.1</p>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="flex flex-col gap-2">
+                    <a class="group flex items-center gap-3 rounded-xl {% if request.resolver_match.url_name == 'index' %}bg-[#234248] px-4 py-3 text-white{% else %}px-4 py-3 text-text-secondary transition-all hover:bg-[#234248] hover:text-white{% endif %}" href="{% url 'dashboard:index' %}">
+                        <span class="material-symbols-outlined {% if request.resolver_match.url_name == 'index' %}fill{% endif %}">home</span>
+                        <span class="text-sm font-medium">خانه</span>
+                    </a>
+                    {% if not user_profile or user_profile.show_activities %}
+                    <a class="group flex items-center gap-3 rounded-xl px-4 py-3 text-text-secondary transition-all hover:bg-[#234248] hover:text-white" href="{% url 'activities:list' %}">
+                        <span class="material-symbols-outlined">check_box</span>
+                        <span class="text-sm font-medium">کارها</span>
+                    </a>
+                    {% endif %}
+                    {% if not user_profile or user_profile.show_goals %}
+                    <a class="group flex items-center gap-3 rounded-xl px-4 py-3 text-text-secondary transition-all hover:bg-[#234248] hover:text-white" href="{% url 'goals:list' %}">
+                        <span class="material-symbols-outlined">track_changes</span>
+                        <span class="text-sm font-medium">اهداف</span>
+                    </a>
+                    {% endif %}
+                    {% if not user_profile or user_profile.show_notes %}
+                    <a class="group flex items-center gap-3 rounded-xl px-4 py-3 text-text-secondary transition-all hover:bg-[#234248] hover:text-white" href="{% url 'notes:list' %}">
+                        <span class="material-symbols-outlined">auto_stories</span>
+                        <span class="text-sm font-medium">روزنوشت</span>
+                    </a>
+                    {% endif %}
+                    <a class="group flex items-center gap-3 rounded-xl px-4 py-3 text-text-secondary transition-all hover:bg-[#234248] hover:text-white" href="{% url 'games:list' %}">
+                        <span class="material-symbols-outlined">sports_esports</span>
+                        <span class="text-sm font-medium">بازی‌ها</span>
+                    </a>
+                </nav>
+            </div>
+            
+            <!-- Bottom Actions -->
+            <div class="flex flex-col gap-2 border-t border-[#234248] pt-6">
+                <a class="group flex items-center gap-3 rounded-xl px-4 py-3 text-text-secondary transition-all hover:bg-[#234248] hover:text-white" href="{% url 'accounts:profile' %}">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="text-sm font-medium">تنظیمات</span>
+                </a>
+                <a class="group flex items-center gap-3 rounded-xl px-4 py-3 text-rose-400 transition-all hover:bg-rose-500/10" href="{% url 'accounts:logout' %}">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="text-sm font-medium">خروج</span>
+                </a>
+            </div>
+        </aside>
+        {% endif %}
+        
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-6 md:p-10 lg:p-12">
+            <!-- Messages -->
+            {% if messages %}
+            <div class="mb-6">
+                {% for message in messages %}
+                <div class="bg-{% if message.tags == 'error' %}red{% elif message.tags == 'success' %}green{% else %}blue{% endif %}-500/10 border border-{% if message.tags == 'error' %}red{% elif message.tags == 'success' %}green{% else %}blue{% endif %}-500/30 text-{% if message.tags == 'error' %}red{% elif message.tags == 'success' %}green{% else %}blue{% endif %}-400 px-4 py-3 rounded-xl mb-4" role="alert">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <div class="mx-auto max-w-6xl flex flex-col gap-8">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+    
+    {% if user.is_authenticated %}
+    <!-- Mobile Navigation (Bottom Bar) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around border-t border-[#234248] bg-[#111f22]/95 px-4 py-3 backdrop-blur-lg lg:hidden">
+        <a class="flex flex-col items-center gap-1 {% if request.resolver_match.url_name == 'index' %}text-primary{% else %}text-text-secondary{% endif %}" href="{% url 'dashboard:index' %}">
+            <span class="material-symbols-outlined {% if request.resolver_match.url_name == 'index' %}fill{% endif %}">home</span>
+            <span class="text-[10px] font-medium">خانه</span>
+        </a>
+        {% if not user_profile or user_profile.show_activities %}
+        <a class="flex flex-col items-center gap-1 text-text-secondary" href="{% url 'activities:list' %}">
+            <span class="material-symbols-outlined">check_box</span>
+            <span class="text-[10px] font-medium">کارها</span>
+        </a>
+        {% endif %}
+        <div class="relative -top-6">
+            <a href="{% url 'notes:create' %}" class="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-black shadow-[0_0_15px_rgba(17,180,212,0.4)]">
+                <span class="material-symbols-outlined">add</span>
+            </a>
+        </div>
+        {% if not user_profile or user_profile.show_goals %}
+        <a class="flex flex-col items-center gap-1 text-text-secondary" href="{% url 'goals:list' %}">
+            <span class="material-symbols-outlined">track_changes</span>
+            <span class="text-[10px] font-medium">اهداف</span>
+        </a>
+        {% endif %}
+        <a class="flex flex-col items-center gap-1 text-text-secondary" href="{% url 'accounts:profile' %}">
+            <span class="material-symbols-outlined">menu</span>
+            <span class="text-[10px] font-medium">منو</span>
+        </a>
+    </nav>
+    {% endif %}
+    {% endblock %}
+    
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

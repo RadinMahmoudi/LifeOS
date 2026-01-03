@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Life OS - Mini Games &amp; Challenges</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Vazirmatn:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1754cf",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "surface-dark": "#1E232E", 
+                        "surface-dark-hover": "#2A3241",
+                    },
+                    fontFamily: {
+                        "display": ["Vazirmatn", "Inter", "sans-serif"],
+                        "body": ["Vazirmatn", "Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111621;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #243047;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #344465;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111621] dark:text-white font-body overflow-x-hidden min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<div class="sticky top-0 z-50 w-full border-b border-[#243047] bg-[#111722]/80 backdrop-blur-md">
+<div class="px-4 sm:px-10 flex h-16 items-center justify-between max-w-[1200px] mx-auto">
+<!-- Logo Section -->
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-8 rounded-lg bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-2xl">grid_view</span>
+</div>
+<h1 class="text-white text-lg font-bold tracking-tight">Life OS</h1>
+</div>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex items-center gap-1">
+<a class="px-4 py-2 text-sm font-medium text-gray-400 hover:text-white rounded-lg transition-colors" href="#">خانه</a>
+<a class="px-4 py-2 text-sm font-medium text-gray-400 hover:text-white rounded-lg transition-colors" href="#">وظایف</a>
+<a class="px-4 py-2 text-sm font-bold text-white bg-[#243047]/50 rounded-lg transition-colors" href="#">بازی‌ها</a>
+<a class="px-4 py-2 text-sm font-medium text-gray-400 hover:text-white rounded-lg transition-colors" href="#">یادداشت‌ها</a>
+<a class="px-4 py-2 text-sm font-medium text-gray-400 hover:text-white rounded-lg transition-colors" href="#">تنظیمات</a>
+</nav>
+<!-- User Profile & Mobile Menu -->
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-gray-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 left-2 size-2 rounded-full bg-red-500 border border-[#111722]"></span>
+</button>
+<div class="size-9 rounded-full bg-gray-700 bg-cover bg-center border border-gray-600" data-alt="User profile picture placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCJdXZRUtKS2cHLpF7GCMn-23nBtv8X7G6HGksChGJWKjgdEL0ewEdq2E1esWmzqDEz0knOFyBMVJsgkRpaBcSFDNmdGiZjVo0K2gDq1fyFQFRW3w-vkwVEGLIc6Mc3BP5ApY2h3QaP31Qh-G-vG-0yySxjjY4-SQb2Y9keuWNJeDXteGMC7nGyJtNtpM3Sw-DZjvxE2-GEvUsBvnldRUjSlij0VVvJR6CZCD9MsxS51hrnFoIOmwRpzaDS-YtVt7T2EK46ONk__nvl");'></div>
+</div>
+</div>
+</div>
+<!-- Main Content Layout -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-10 py-8 flex flex-col gap-8">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="flex flex-col gap-2">
+<h2 class="text-3xl md:text-4xl font-black text-white leading-tight">بازی‌های کوچک و چالش‌ها</h2>
+<p class="text-gray-400 text-base font-normal max-w-2xl">فضایی برای تمرکز، آرامش و تقویت ذهن دور از هیاهوی روزمره.</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-dark px-3 py-1.5 rounded-full border border-[#344465]">
+<span class="size-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-xs font-medium text-gray-300">وضعیت تمرکز: فعال</span>
+</div>
+</div>
+<!-- Hero Section: Daily Challenge -->
+<section class="w-full relative overflow-hidden rounded-2xl bg-surface-dark border border-[#344465] group">
+<div class="absolute inset-0 bg-gradient-to-l from-black/60 to-transparent z-10 pointer-events-none"></div>
+<div class="flex flex-col md:flex-row min-h-[320px]">
+<!-- Image side -->
+<div class="w-full md:w-1/2 h-64 md:h-auto bg-cover bg-center relative" data-alt="Abstract geometric shapes representing mental focus and clarity" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDdr49cZqCArs2cz8tEU4LvbLyzAm6XupdlSIKDmEe3PK8jyWCjCnF1HzB99rgkHHDoKBcNrL_5omkuSNjvUmeWA57qPz_l6SJzVTXBBGlGA4Ko36RL9P0qHCb47UsQihmX_0XZ7xXNDQelSK3oQyhNvS7EDtmHwu2uQDWiBryBAKDMLvV1TbM4O2evnjLYWwHBW1qX7J2vwwKfQFQs8DSsExqKcq2PPiKXW_GlzUVAGgIxKje4bUe2Ws3um6gSJ0PGV7poijW4FE3V");'>
+<div class="absolute top-4 right-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full z-20 shadow-lg">
+                        چالش روزانه
+                    </div>
+</div>
+<!-- Content side -->
+<div class="w-full md:w-1/2 p-6 md:p-10 flex flex-col justify-center gap-6 z-20 bg-surface-dark">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary text-sm font-bold">
+<span class="material-symbols-outlined text-lg">extension</span>
+<span>منطق و استدلال</span>
+</div>
+<h3 class="text-3xl font-black text-white">سودوکو پیشرفته</h3>
+</div>
+<div class="text-center bg-[#111621] p-3 rounded-lg border border-[#344465]">
+<span class="block text-xl font-bold text-white">۱۵</span>
+<span class="text-xs text-gray-500">دقیقه</span>
+</div>
+</div>
+<p class="text-gray-400 leading-relaxed">
+                        ذهن خود را با حل یک جدول سودوکو به چالش بکشید. تکمیل این تمرین به افزایش تمرکز و قدرت تصمیم‌گیری شما در طول روز کمک می‌کند.
+                    </p>
+<div class="flex flex-wrap items-center gap-4 mt-2">
+<button class="flex items-center justify-center gap-2 bg-primary hover:bg-blue-600 text-white px-6 py-3 rounded-xl font-bold transition-all transform active:scale-95 shadow-lg shadow-blue-900/20">
+<span class="material-symbols-outlined">play_arrow</span>
+                            شروع چالش
+                        </button>
+<span class="text-sm text-gray-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-base">group</span>
+                            ۱۲ نفر از دوستان این چالش را انجام داده‌اند
+                        </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Overview -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-dark border border-[#344465] p-5 rounded-xl flex items-center gap-4">
+<div class="size-12 rounded-full bg-orange-500/20 text-orange-500 flex items-center justify-center">
+<span class="material-symbols-outlined">local_fire_department</span>
+</div>
+<div>
+<p class="text-gray-400 text-sm font-medium">زنجیره روزانه</p>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-white">۱۲ روز</span>
+<span class="text-xs text-green-500 font-medium">+۱ روز</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark border border-[#344465] p-5 rounded-xl flex items-center gap-4">
+<div class="size-12 rounded-full bg-purple-500/20 text-purple-500 flex items-center justify-center">
+<span class="material-symbols-outlined">self_improvement</span>
+</div>
+<div>
+<p class="text-gray-400 text-sm font-medium">دقیقه تمرکز</p>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-white">۴۵۰</span>
+<span class="text-xs text-green-500 font-medium">+۳۰ امروز</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark border border-[#344465] p-5 rounded-xl flex items-center gap-4">
+<div class="size-12 rounded-full bg-blue-500/20 text-blue-500 flex items-center justify-center">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div>
+<p class="text-gray-400 text-sm font-medium">امتیاز هوش</p>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-white">۱,۲۴۰</span>
+<span class="text-xs text-gray-500 font-medium">سطح حرفه‌ای</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark border border-[#344465] p-5 rounded-xl flex items-center gap-4">
+<div class="size-12 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div>
+<p class="text-gray-400 text-sm font-medium">تکمیل شده</p>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-white">۸۵٪</span>
+<span class="text-xs text-gray-500 font-medium">هدف هفتگی</span>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Game Grid -->
+<section class="lg:col-span-2 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold text-white">کتابخانه بازی‌ها</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-sm rounded-lg bg-primary text-white font-medium">همه</button>
+<button class="px-3 py-1.5 text-sm rounded-lg hover:bg-surface-dark-hover text-gray-400 transition-colors">تمرکز</button>
+<button class="px-3 py-1.5 text-sm rounded-lg hover:bg-surface-dark-hover text-gray-400 transition-colors">حافظه</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Game Card 1 -->
+<div class="group bg-surface-dark hover:bg-surface-dark-hover border border-[#344465] hover:border-primary/50 p-5 rounded-xl transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="size-10 rounded-lg bg-[#243047] flex items-center justify-center text-white group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+<span class="material-symbols-outlined">chess</span>
+</div>
+<span class="bg-[#111621] text-xs text-gray-400 px-2 py-1 rounded border border-[#344465]">۱۰ دقیقه</span>
+</div>
+<h4 class="text-white font-bold text-lg mb-1">تاکتیک‌های شطرنج</h4>
+<p class="text-sm text-gray-500 mb-4 line-clamp-2">حل معماهای مات در ۲ حرکت برای تقویت استراتژی و پیش‌بینی.</p>
+<div class="w-full bg-[#111621] rounded-full h-1.5 mb-2 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 65%"></div>
+</div>
+<div class="flex justify-between text-xs text-gray-500">
+<span>پیشرفت سطح ۳</span>
+<span>۶۵٪</span>
+</div>
+</div>
+<!-- Game Card 2 -->
+<div class="group bg-surface-dark hover:bg-surface-dark-hover border border-[#344465] hover:border-primary/50 p-5 rounded-xl transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="size-10 rounded-lg bg-[#243047] flex items-center justify-center text-white group-hover:bg-purple-600 group-hover:scale-110 transition-all duration-300">
+<span class="material-symbols-outlined">memory</span>
+</div>
+<span class="bg-[#111621] text-xs text-gray-400 px-2 py-1 rounded border border-[#344465]">۵ دقیقه</span>
+</div>
+<h4 class="text-white font-bold text-lg mb-1">تطبیق کارت‌ها</h4>
+<p class="text-sm text-gray-500 mb-4 line-clamp-2">به خاطر سپردن مکان کارت‌ها و یافتن جفت‌ها برای تقویت حافظه کوتاه مدت.</p>
+<div class="w-full bg-[#111621] rounded-full h-1.5 mb-2 overflow-hidden">
+<div class="bg-purple-600 h-1.5 rounded-full" style="width: 30%"></div>
+</div>
+<div class="flex justify-between text-xs text-gray-500">
+<span>سطح مبتدی</span>
+<span>۳۰٪</span>
+</div>
+</div>
+<!-- Game Card 3 -->
+<div class="group bg-surface-dark hover:bg-surface-dark-hover border border-[#344465] hover:border-primary/50 p-5 rounded-xl transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="size-10 rounded-lg bg-[#243047] flex items-center justify-center text-white group-hover:bg-teal-600 group-hover:scale-110 transition-all duration-300">
+<span class="material-symbols-outlined">spa</span>
+</div>
+<span class="bg-[#111621] text-xs text-gray-400 px-2 py-1 rounded border border-[#344465]">۳ دقیقه</span>
+</div>
+<h4 class="text-white font-bold text-lg mb-1">تمرین تنفس</h4>
+<p class="text-sm text-gray-500 mb-4 line-clamp-2">تکنیک ۴-۷-۸ برای کاهش استرس فوری و بازیابی آرامش قبل از کار.</p>
+<div class="w-full bg-[#111621] rounded-full h-1.5 mb-2 overflow-hidden">
+<div class="bg-teal-600 h-1.5 rounded-full" style="width: 100%"></div>
+</div>
+<div class="flex justify-between text-xs text-gray-500">
+<span>تکمیل شده</span>
+<span class="text-teal-500"><span class="material-symbols-outlined text-sm align-middle">check</span></span>
+</div>
+</div>
+<!-- Game Card 4 -->
+<div class="group bg-surface-dark hover:bg-surface-dark-hover border border-[#344465] hover:border-primary/50 p-5 rounded-xl transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="size-10 rounded-lg bg-[#243047] flex items-center justify-center text-white group-hover:bg-orange-600 group-hover:scale-110 transition-all duration-300">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+<span class="bg-[#111621] text-xs text-gray-400 px-2 py-1 rounded border border-[#344465]">۸ دقیقه</span>
+</div>
+<h4 class="text-white font-bold text-lg mb-1">محاسبات سریع</h4>
+<p class="text-sm text-gray-500 mb-4 line-clamp-2">جمع و تفریق سرعتی برای فعال نگه‌داشتن نیمکره چپ مغز.</p>
+<div class="w-full bg-[#111621] rounded-full h-1.5 mb-2 overflow-hidden">
+<div class="bg-orange-600 h-1.5 rounded-full" style="width: 10%"></div>
+</div>
+<div class="flex justify-between text-xs text-gray-500">
+<span>شروع نشده</span>
+<span>۰٪</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar: Leaderboard & Motivation -->
+<aside class="flex flex-col gap-6">
+<!-- Leaderboard Widget -->
+<div class="bg-surface-dark border border-[#344465] rounded-xl p-5">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-white font-bold text-lg">جدول دوستان</h3>
+<a class="text-primary text-xs font-medium hover:underline" href="#">مشاهده همه</a>
+</div>
+<div class="flex flex-col gap-4">
+<!-- User Rank -->
+<div class="flex items-center justify-between p-3 bg-primary/10 border border-primary/30 rounded-lg">
+<div class="flex items-center gap-3">
+<div class="text-primary font-bold w-4 text-center">۲</div>
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="My user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuANgXtW8Oj8z1fn39OkjqoM8I5jYrySw0irlx1Cg1pa-Zw4PRBiOJ-uOFmuSiGfyGlKcwFSM-H4fp9g-4Zmboi4mqHJZSAoopWpDpYmqJxVWeV_QOsKf0dApO_WuI4F7UhbX5sYrqUagk_5HHle4kkRhlARnCFOuMcRpeOfeG1nitY9R-F5X00wsOiIMuEjp6IdXC7TRqhVQ-P6BdzjhsHWz_LQ5M1ztnvB4W9DR5BR89Ptj5Rr4wzSY-tIJ2mcr5tbcUBQFlYfDFqq");'></div>
+<span class="text-white font-medium text-sm">شما</span>
+</div>
+<span class="text-white font-bold text-sm">۱,۲۴۰</span>
+</div>
+<!-- Friend 1 -->
+<div class="flex items-center justify-between p-2 hover:bg-[#243047]/30 rounded-lg transition-colors">
+<div class="flex items-center gap-3">
+<div class="text-yellow-500 font-bold w-4 text-center">۱</div>
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="Friend avatar 1" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuANIncHOxocLTdHhDHXu1eBOBCrfbtnoDTZ3dd1yC1dn-bt-h068sga6bNj2a9UkTIx_wQdpgU8gtHkGH10FS-Pv0r5130dNHIxQzOTt-K05MikN73qnNKtOa6sPaCDA66mEoQTKYUfHP38i4VkGlo_ihheZl_9iYU9oyVnZnXFHrh109gpmKP2Zn2Fdr5wcV8_yUYmYAz6ITpGFO8evnYRLVsheTh_JEITm205Tm7klebigaoSTKvrwIhRb5gDMimS_LaMyX1prdJp");'></div>
+<span class="text-gray-300 text-sm">رضا م.</span>
+</div>
+<span class="text-gray-400 text-sm">۱,۴۵۰</span>
+</div>
+<!-- Friend 2 -->
+<div class="flex items-center justify-between p-2 hover:bg-[#243047]/30 rounded-lg transition-colors">
+<div class="flex items-center gap-3">
+<div class="text-gray-500 font-bold w-4 text-center">۳</div>
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="Friend avatar 2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDv6JkOTvbepvzNCpPv59i4Y4l5uo-zUWWocxqDf84t4cVPTlb4_lDSS-cELNPFIRZBMviCocCeoJtBCjTPFwVj1cs8lhlbN3BqrJCTYsWPYdEef1hONxsXX0Nn7On7kQYa1793wksHT0M7phA1zyjumL0VxnbE1QUI0a3xyYId2bsa5k57okhgKGSsQGeWLp56pdC5iYcOR47S4OSBQWZeuHojcUhrwONgjAEjhD6Y3y77DCKcRg06tKgmx7eJa1UbO7dUtTXGpfln");'></div>
+<span class="text-gray-300 text-sm">سارا ک.</span>
+</div>
+<span class="text-gray-400 text-sm">۹۸۰</span>
+</div>
+<!-- Friend 3 -->
+<div class="flex items-center justify-between p-2 hover:bg-[#243047]/30 rounded-lg transition-colors">
+<div class="flex items-center gap-3">
+<div class="text-gray-500 font-bold w-4 text-center">۴</div>
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="Friend avatar 3" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDkcnuIPa5ToaxfFL9vSEWasohqhgLtF0of9R3GScMtJsT4FIaUJdQDQvwV02bvbBPrysdqjufqv0OJPRrUCz3-FQtupRGrDN1KF9A_ti2hX__CDV5111Wbpldm1Pbdka0QzQgXxFeRfuG6V1G6QcWe9G3KBy2_fuiZJ0Dn6Qu_15ppc4FqdKK18m5Wwtle-O5rjqEkf69WDZHpthHY6U_Yw8OPhDkBkWFNG8-6tXmBGANs1wIGF2aOH1SzweTOzTcpsH8yCcz1n3CV");'></div>
+<span class="text-gray-300 text-sm">علی ح.</span>
+</div>
+<span class="text-gray-400 text-sm">۸۵۰</span>
+</div>
+</div>
+</div>
+<!-- Daily Quote / Tip -->
+<div class="bg-gradient-to-br from-[#1E232E] to-[#111621] border border-[#344465] rounded-xl p-6 relative overflow-hidden">
+<span class="material-symbols-outlined absolute top-4 left-4 text-[#344465]/50 text-6xl -rotate-12 select-none">format_quote</span>
+<h4 class="text-white font-bold mb-2 relative z-10">سخن روز</h4>
+<p class="text-gray-400 text-sm leading-relaxed italic relative z-10">
+                        "موفقیت مجموعه‌ای از تلاش‌های کوچک است که هر روز تکرار می‌شوند."
+                    </p>
+<div class="mt-4 flex items-center gap-2">
+<div class="h-px bg-[#344465] flex-1"></div>
+<span class="text-xs text-gray-500 uppercase tracking-widest">رابرت کالیر</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Simple Footer -->
+<footer class="mt-auto border-t border-[#243047] py-6 bg-[#111722]">
+<div class="max-w-[1200px] mx-auto px-10 text-center text-gray-600 text-xs">
+<p>© ۲۰۲۴ سیستم زندگی شخصی. طراحی شده با تمرکز و سادگی.</p>
+</div>
+</footer>
+</body></html>

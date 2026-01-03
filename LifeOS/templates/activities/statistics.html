@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}آمار فعالیت‌ها{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">آمار فعالیت‌ها</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-bold mb-4">آمار هفتگی</h2>
+        <p class="text-3xl font-bold text-blue-600">{{ weekly_hours }} ساعت</p>
+        <p class="text-gray-600 mt-2">مجموع ساعات این هفته</p>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-bold mb-4">آمار ماهانه</h2>
+        <p class="text-3xl font-bold text-green-600">{{ monthly_hours }} ساعت</p>
+        <p class="text-gray-600 mt-2">مجموع ساعات این ماه</p>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-xl font-bold mb-4">آمار بر اساس نوع فعالیت</h2>
+    <div class="space-y-3">
+        {% for stat in type_stats %}
+        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+            <span class="font-semibold">{{ stat.activity_type__name }}</span>
+            <div class="text-left">
+                <span class="text-blue-600 font-bold">{{ stat.total_minutes }} دقیقه</span>
+                <span class="text-gray-500 text-sm">({{ stat.count }} فعالیت)</span>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-gray-500 text-center py-4">داده‌ای برای نمایش وجود ندارد.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+

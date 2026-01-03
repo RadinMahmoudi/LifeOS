@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}بازی حافظه{% endblock %}
+
+{% block extra_css %}
+<style>
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.6rem}
+.memory-card{aspect-ratio:1;border-radius:10px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:white;cursor:pointer}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="game-card">
+  <div class="game-title">🎴 بازی حافظه</div>
+  <div id="memGrid" class="memory-grid mt-4"></div>
+  <div class="mt-4 text-center"><button class="btn-primary" id="memRestart">شروع مجدد</button></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* Memory game: robust initialization and graceful no-JS fallback */
+(function(){
+  const icons = ['🍎','🍊','🍇','🍉','🍒','🥝'];
+  let deck = () => [...icons,...icons].sort(()=>Math.random()-.5);
+
+  function initMemory() {
+    const grid = document.getElementById('memGrid');
+    if (!grid) return;
+
+    function render() {
+      grid.innerHTML = '';
+      let first = null, lock = false, matched = 0;
+      const cards = deck();
+      cards.forEach(sym => {
+        const b = document.createElement('button');
+        b.className = 'memory-card';
+        b.textContent = '❓';
+        b.dataset.value = sym;
+        b.type = 'button';
+        b.onclick = () => {
+          if (lock || b.dataset.flipped === 'true') return;
+          b.dataset.flipped = 'true';
+          b.textContent = sym;
+          if (!first) { first = b; return; }
+          if (first.dataset.value === sym) {
+            matched += 2;
+            first.classList.add('matched');
+            b.classList.add('matched');
+            first = null;
+            if (matched === cards.length) setTimeout(()=>alert('تبریک! شما همهٔ جفت‌ها را پیدا کردید 🎉'), 50);
+          } else {
+            lock = true;
+            setTimeout(()=>{
+              b.dataset.flipped = 'false'; b.textContent = '❓';
+              if (first) { first.dataset.flipped = 'false'; first.textContent = '❓'; }
+              first = null; lock = false;
+            }, 700);
+          }
+        };
+        grid.appendChild(b);
+      });
+    }
+
+    // Restart button
+    const restart = document.getElementById('memRestart');
+    if (restart) restart.addEventListener('click', () => render());
+
+    // Initial render
+    render();
+  }
+
+  // Initialize on DOMContentLoaded to avoid race conditions
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMemory);
+  } else {
+    initMemory();
+  }
+})();
+</script>
+{% endblock %}

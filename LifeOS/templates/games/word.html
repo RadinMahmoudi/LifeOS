@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}بازی کلمه{% endblock %}
+
+{% block extra_css %}
+<style>
+.word-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:500px;margin:0 auto}
+.word-cell{background:#f3f4f6;border-radius:6px;padding:6px;text-align:center}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="game-card">
+  <div class="game-title">📝 بازی کلمه</div>
+  <div class="text-center mt-4"><div id="scrambled" class="text-2xl font-bold mb-3"></div><input id="wordGuess" class="rounded-lg border px-3 py-2 w-64 text-center"><div class="mt-3"><button class="btn-primary" id="wordCheck">بررسی</button></div></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const words=['زندگی','موفقیت','تمرکز','یادگیری','ورزش','کتاب']; const src=words[Math.floor(Math.random()*words.length)]; document.getElementById('scrambled').textContent=src.split('').sort(()=>Math.random()-.5).join('');
+document.getElementById('wordCheck').addEventListener('click',()=>{ const guess=document.getElementById('wordGuess').value.trim(); if (guess===src){ alert('آفرین!'); } else { document.getElementById('scrambled').classList.add('text-rose-500'); setTimeout(()=>document.getElementById('scrambled').classList.remove('text-rose-500'),700); } });
+</script>
+{% endblock %}

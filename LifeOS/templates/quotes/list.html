@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}نقل‌قول‌ها{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">نقل‌قول‌ها</h1>
+    <a href="{% url 'quotes:create' %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+        افزودن نقل‌قول جدید
+    </a>
+</div>
+
+<!-- Filters -->
+<div class="bg-white rounded-lg shadow p-4 mb-6">
+    <div class="flex gap-4">
+        <a href="{% url 'quotes:list' %}" class="px-4 py-2 {% if not selected_type %}bg-blue-600 text-white{% else %}text-gray-600 hover:bg-gray-100{% endif %} rounded">
+            همه
+        </a>
+        <a href="{% url 'quotes:list' %}?type=motivational" class="px-4 py-2 {% if selected_type == 'motivational' %}bg-blue-600 text-white{% else %}text-gray-600 hover:bg-gray-100{% endif %} rounded">
+            انگیزشی
+        </a>
+        <a href="{% url 'quotes:list' %}?type=wisdom" class="px-4 py-2 {% if selected_type == 'wisdom' %}bg-blue-600 text-white{% else %}text-gray-600 hover:bg-gray-100{% endif %} rounded">
+            حکمت
+        </a>
+        <a href="{% url 'quotes:list' %}?favorites=true" class="px-4 py-2 {% if favorites_only %}bg-blue-600 text-white{% else %}text-gray-600 hover:bg-gray-100{% endif %} rounded">
+            مورد علاقه
+        </a>
+    </div>
+</div>
+
+<!-- Quotes Grid -->
+{% if quotes %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    {% for quote in quotes %}
+    <a href="{% url 'quotes:detail' quote.pk %}" class="bg-white rounded-lg shadow p-4 hover:shadow-lg transition block">
+        <p class="text-gray-800 mb-3">{{ quote.text|truncatewords:30 }}</p>
+        {% if quote.author %}
+        <p class="text-sm text-gray-600">— {{ quote.author }}</p>
+        {% endif %}
+        <div class="flex justify-between items-center mt-3">
+            <span class="text-xs text-blue-600">{{ quote.get_quote_type_display }}</span>
+            {% if quote.is_favorite %}
+            <span class="text-yellow-500">★</span>
+            {% endif %}
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="bg-white rounded-lg shadow p-8 text-center">
+    <p class="text-gray-500">هیچ نقل‌قولی یافت نشد.</p>
+</div>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>پیگیری فعالیت‌ها - سیستم زندگی</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Vazirmatn:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#19c3e6",
+                "background-light": "#f6f8f8",
+                "background-dark": "#111e21",
+                "card-dark": "#1a2629",
+                "border-dark": "#2a3b40",
+                },
+                fontFamily: {
+                "display": ["Vazirmatn", "Manrope", "sans-serif"],
+                "body": ["Vazirmatn", "Manrope", "sans-serif"],
+                },
+                borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Vazirmatn', 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111e21; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a3b40; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374b52; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111f22] dark:text-white h-screen flex overflow-hidden selection:bg-primary selection:text-background-dark">
+<!-- Sidebar (Right side for RTL) -->
+<aside class="w-72 bg-background-light dark:bg-background-dark border-l border-gray-200 dark:border-white/10 flex flex-col h-full shrink-0 z-20 hidden lg:flex">
+<!-- User Profile -->
+<div class="p-6 pb-2">
+<div class="flex items-center gap-4 p-3 rounded-xl bg-white/5 dark:bg-white/5 border border-gray-200 dark:border-white/5 hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-12 shrink-0 border-2 border-primary/20" data-alt="Portrait of a mature man with a beard looking calm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBjViCuA3DHl0AEbcMlL0vxVGpid-aogqcBUTcSz1ZnK5wUTZc9D9STtGdl5ax-CjRjLS0VoxChQ_ZZVJn7LKfg6XTkVdjFXtM8PMV0f7N4VuHAsNmPrhq9Y_V9y8EXfDLsOdAEe2F_bt1PExB9yX21V05NLxPAt-VbCo47lM64FDwWyVdm-pvv1P5mOV9nfLH21mdrobD_LdbsFAPJhealDJO4hdtL2UqlLqS6EHFQzUoNnJ7IfeLRPuhoRi2_CjeLqKwMT_-h2iE5");'>
+</div>
+<div class="flex flex-col min-w-0">
+<h1 class="text-base font-bold leading-tight truncate group-hover:text-primary transition-colors">آرش راد</h1>
+<p class="text-gray-500 dark:text-gray-400 text-xs font-normal">سیستم زندگی شخصی</p>
+</div>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="text-sm font-medium">داشبورد</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary transition-all shadow-sm ring-1 ring-primary/20" href="#">
+<span class="material-symbols-outlined text-[22px] fill-1">timeline</span>
+<span class="text-sm font-bold">فعالیت‌ها</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">monitor_heart</span>
+<span class="text-sm font-medium">سلامت</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">diversity_3</span>
+<span class="text-sm font-medium">خانواده</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+<span class="text-sm font-medium">یادداشت‌ها</span>
+</a>
+</nav>
+<!-- Bottom Actions -->
+<div class="p-4 border-t border-gray-200 dark:border-white/10 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+<span class="text-sm font-medium">تنظیمات</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Mobile Header -->
+<div class="lg:hidden flex items-center justify-between p-4 border-b border-gray-200 dark:border-white/10 bg-background-light dark:bg-background-dark">
+<h1 class="text-lg font-bold">فعالیت‌ها</h1>
+<button class="p-2 rounded-lg bg-white/5 text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<!-- Scrollable Area -->
+<div class="flex-1 overflow-y-auto p-4 md:p-8 lg:px-12 lg:py-10">
+<div class="max-w-7xl mx-auto flex flex-col gap-8">
+<!-- Page Header -->
+<header class="flex flex-wrap items-end justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-3xl md:text-4xl font-black tracking-tight text-gray-900 dark:text-white">پیگیری فعالیت‌ها</h1>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                            امروز، ۲۴ مهر ۱۴۰۳
+                        </p>
+</div>
+<button class="flex items-center gap-2 bg-primary hover:bg-[#15a8c7] text-[#111e21] px-5 py-3 rounded-xl font-bold text-sm transition-all shadow-[0_0_15px_rgba(25,195,230,0.2)] hover:shadow-[0_0_20px_rgba(25,195,230,0.4)] active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        افزودن فعالیت
+                    </button>
+</header>
+<!-- Stats Overview -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Stat Card 1 -->
+<div class="bg-white dark:bg-card-dark border border-gray-200 dark:border-white/5 rounded-2xl p-6 flex flex-col justify-between h-32 relative overflow-hidden group hover:border-primary/30 transition-all">
+<div class="absolute -right-4 -top-4 bg-primary/5 rounded-full size-24 group-hover:bg-primary/10 transition-colors"></div>
+<div class="flex items-start justify-between relative z-10">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium">تمرکز امروز</p>
+<span class="material-symbols-outlined text-primary/80">timer</span>
+</div>
+<div class="flex items-end gap-2 relative z-10">
+<p class="text-3xl font-black text-gray-900 dark:text-white tracking-tight">۴:۳۰</p>
+<p class="text-sm text-gray-500 dark:text-gray-400 mb-1.5">ساعت</p>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-white dark:bg-card-dark border border-gray-200 dark:border-white/5 rounded-2xl p-6 flex flex-col justify-between h-32 relative overflow-hidden group hover:border-primary/30 transition-all">
+<div class="absolute -right-4 -top-4 bg-green-500/5 rounded-full size-24 group-hover:bg-green-500/10 transition-colors"></div>
+<div class="flex items-start justify-between relative z-10">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium">تکمیل شده</p>
+<span class="material-symbols-outlined text-green-400/80">check_circle</span>
+</div>
+<div class="flex items-end gap-2 relative z-10">
+<p class="text-3xl font-black text-gray-900 dark:text-white tracking-tight">۵ <span class="text-xl text-gray-500 dark:text-gray-500 font-bold">/ ۸</span></p>
+<p class="text-sm text-green-500 mb-1.5 dir-ltr flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                +12%
+                            </p>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-white dark:bg-card-dark border border-gray-200 dark:border-white/5 rounded-2xl p-6 flex flex-col justify-between h-32 relative overflow-hidden group hover:border-primary/30 transition-all">
+<div class="absolute -right-4 -top-4 bg-orange-500/5 rounded-full size-24 group-hover:bg-orange-500/10 transition-colors"></div>
+<div class="flex items-start justify-between relative z-10">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium">زنجیره فعلی</p>
+<span class="material-symbols-outlined text-orange-400/80">local_fire_department</span>
+</div>
+<div class="flex items-end gap-2 relative z-10">
+<p class="text-3xl font-black text-gray-900 dark:text-white tracking-tight">۱۲</p>
+<p class="text-sm text-gray-500 dark:text-gray-400 mb-1.5">روز متوالی</p>
+</div>
+</div>
+</section>
+<!-- Content Grid (Bento Box) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+<!-- Left Column (Activity Feed) - Span 7/12 -->
+<div class="xl:col-span-8 flex flex-col gap-6">
+<!-- Recent Activity Card -->
+<div class="bg-white dark:bg-card-dark border border-gray-200 dark:border-white/5 rounded-2xl overflow-hidden flex flex-col h-full">
+<div class="p-6 border-b border-gray-200 dark:border-white/5 flex items-center justify-between">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">فعالیت‌های اخیر</h3>
+<button class="text-sm text-primary hover:text-primary/80 font-medium">مشاهده همه</button>
+</div>
+<div class="flex-1 overflow-x-auto">
+<table class="w-full text-right">
+<thead class="bg-gray-50 dark:bg-white/5 text-gray-500 dark:text-gray-400 text-xs font-semibold">
+<tr>
+<th class="px-6 py-4 rounded-r-lg">نام فعالیت</th>
+<th class="px-6 py-4">دسته‌بندی</th>
+<th class="px-6 py-4">مدت زمان</th>
+<th class="px-6 py-4">وضعیت</th>
+<th class="px-6 py-4 rounded-l-lg text-left">عملیات</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 dark:divide-white/5">
+<!-- Row 1 -->
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">fitness_center</span>
+</div>
+<div>
+<p class="text-sm font-bold text-gray-900 dark:text-white">ورزش صبحگاهی</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">۰۷:۰۰ - ۰۷:۴۵</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-blue-500/10 text-blue-500 dark:text-blue-400">
+                                                    سلامت
+                                                </span>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">۴۵ دقیقه</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-green-500 text-xs font-bold">
+<span class="size-2 rounded-full bg-green-500"></span>
+                                                    تکمیل شده
+                                                </div>
+</td>
+<td class="px-6 py-4 text-left">
+<button class="p-2 text-gray-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">auto_stories</span>
+</div>
+<div>
+<p class="text-sm font-bold text-gray-900 dark:text-white">مطالعه با آرین</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">۱۸:۳۰ - ۱۹:۳۰</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-purple-500/10 text-purple-500 dark:text-purple-400">
+                                                    خانواده
+                                                </span>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">۱ ساعت</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-primary text-xs font-bold">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+                                                    در حال انجام
+                                                </div>
+</td>
+<td class="px-6 py-4 text-left">
+<button class="p-2 text-gray-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">work</span>
+</div>
+<div>
+<p class="text-sm font-bold text-gray-900 dark:text-white">بررسی پروژه آلفا</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">۱۰:۰۰ - ۱۲:۰۰</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-amber-500/10 text-amber-500 dark:text-amber-400">
+                                                    کار
+                                                </span>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">۲ ساعت</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-green-500 text-xs font-bold">
+<span class="size-2 rounded-full bg-green-500"></span>
+                                                    تکمیل شده
+                                                </div>
+</td>
+<td class="px-6 py-4 text-left">
+<button class="p-2 text-gray-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-teal-500/10 text-teal-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">self_improvement</span>
+</div>
+<div>
+<p class="text-sm font-bold text-gray-900 dark:text-white">مدیتیشن</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">۰۶:۳۰ - ۰۶:۴۵</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-teal-500/10 text-teal-500 dark:text-teal-400">
+                                                    شخصی
+                                                </span>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">۱۵ دقیقه</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-green-500 text-xs font-bold">
+<span class="size-2 rounded-full bg-green-500"></span>
+                                                    تکمیل شده
+                                                </div>
+</td>
+<td class="px-6 py-4 text-left">
+<button class="p-2 text-gray-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Weekly Breakdown Chart -->
+<div class="bg-white dark:bg-card-dark border border-gray-200 dark:border-white/5 rounded-2xl p-6">
+<div class="flex flex-col gap-1 mb-6">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">توزیع زمان هفتگی</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">نمای کلی از دسته‌بندی‌های فعالیت شما در هفته جاری</p>
+</div>
+<div class="flex items-end justify-between gap-2 h-48 md:px-10">
+<!-- Bar Item -->
+<div class="flex flex-col items-center gap-2 flex-1 group cursor-pointer">
+<div class="relative w-full rounded-t-lg bg-gray-100 dark:bg-white/5 h-32 overflow-hidden flex items-end">
+<div class="w-full bg-amber-500/80 group-hover:bg-amber-500 transition-all h-[40%] rounded-t-sm relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">۳ ساعت</div>
+</div>
+</div>
+<p class="text-xs font-medium text-gray-500">شنبه</p>
+</div>
+<!-- Bar Item -->
+<div class="flex flex-col items-center gap-2 flex-1 group cursor-pointer">
+<div class="relative w-full rounded-t-lg bg-gray-100 dark:bg-white/5 h-32 overflow-hidden flex items-end">
+<div class="w-full bg-primary/80 group-hover:bg-primary transition-all h-[75%] rounded-t-sm relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">۶ ساعت</div>
+</div>
+</div>
+<p class="text-xs font-medium text-gray-500">یک‌شنبه</p>
+</div>
+<!-- Bar Item -->
+<div class="flex flex-col items-center gap-2 flex-1 group cursor-pointer">
+<div class="relative w-full rounded-t-lg bg-gray-100 dark:bg-white/5 h-32 overflow-hidden flex items-end">
+<div class="w-full bg-primary/80 group-hover:bg-primary transition-all h-[60%] rounded-t-sm relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">۴.۵ ساعت</div>
+</div>
+</div>
+<p class="text-xs font-medium text-gray-500">دوشنبه</p>
+</div>
+<!-- Bar Item -->
+<div class="flex flex-col items-center gap-2 flex-1 group cursor-pointer">
+<div class="relative w-full rounded-t-lg bg-gray-100 dark:bg-white/5 h-32 overflow-hidden flex items-end">
+<div class="w-full bg-purple-500/80 group-hover:bg-purple-500 transition-all h-[30%] rounded-t-sm relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">۲ ساعت</div>
+</div>
+</div>
+<p class="text-xs font-medium text-gray-500">سه‌شنبه</p>
+</div>
+<!-- Bar Item Active -->
+<div class="flex flex-col items-center gap-2 flex-1 group cursor-pointer">
+<div class="relative w-full rounded-t-lg bg-gray-100 dark:bg-white/5 h-32 overflow-hidden flex items-end ring-1 ring-primary/30">
+<div class="w-full bg-green-500 transition-all h-[85%] rounded-t-sm relative shadow-[0_0_15px_rgba(34,197,94,0.3)]">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] py-1 px-2 rounded opacity-100 transition-opacity whitespace-nowrap z-10">امروز</div>
+</div>
+</div>
+<p class="text-xs font-bold text-primary">چهارشنبه</p>
+</div>
+<!-- Bar Item -->
+<div class="flex flex-col items-center gap-2 flex-1 group cursor-pointer">
+<div class="relative w-full rounded-t-lg bg-gray-100 dark:bg-white/5 h-32 overflow-hidden flex items-end">
+<div class="w-full bg-gray-300 dark:bg-white/10 h-[0%] rounded-t-sm"></div>
+</div>
+<p class="text-xs font-medium text-gray-500">پنج‌شنبه</p>
+</div>
+<!-- Bar Item -->
+<div class="flex flex-col items-center gap-2 flex-1 group cursor-pointer">
+<div class="relative w-full rounded-t-lg bg-gray-100 dark:bg-white/5 h-32 overflow-hidden flex items-end">
+<div class="w-full bg-gray-300 dark:bg-white/10 h-[0%] rounded-t-sm"></div>
+</div>
+<p class="text-xs font-medium text-gray-500">جمعه</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Calendar & Summary) - Span 5/12 -->
+<div class="xl:col-span-4 flex flex-col gap-6">
+<!-- Calendar Widget -->
+<div class="bg-white dark:bg-card-dark border border-gray-200 dark:border-white/5 rounded-2xl p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">تقویم</h3>
+<div class="flex gap-1">
+<button class="size-8 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 flex items-center justify-center text-gray-500 dark:text-gray-400 transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+<span class="text-sm font-bold text-gray-700 dark:text-gray-200 flex items-center px-2">مهر ۱۴۰۳</span>
+<button class="size-8 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 flex items-center justify-center text-gray-500 dark:text-gray-400 transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-2 mb-2 text-center">
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">ش</span>
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">ی</span>
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">د</span>
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">س</span>
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">چ</span>
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">پ</span>
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">ج</span>
+</div>
+<div class="grid grid-cols-7 gap-2 text-center">
+<!-- Empty days -->
+<span class="size-9 flex items-center justify-center"></span>
+<span class="size-9 flex items-center justify-center"></span>
+<!-- Days -->
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۱</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۲</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۳</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۴</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۵</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۶</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۷</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500 relative">
+                                    ۸
+                                    <span class="absolute bottom-1 size-1 bg-primary rounded-full"></span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۹</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۱۰</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۱۱</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500 relative">
+                                    ۱۲
+                                    <span class="absolute bottom-1 size-1 bg-green-500 rounded-full"></span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۱۳</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۱۴</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۱۵</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۱۶</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۱۷</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۱۸</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۱۹</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۲۰</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۲۱</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۲۲</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۲۳</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm bg-primary text-background-dark font-bold shadow-lg shadow-primary/20">۲۴</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۲۵</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۲۶</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۲۷</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۲۸</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۲۹</button>
+<button class="size-9 flex items-center justify-center rounded-full text-sm hover:bg-white/5 text-gray-500">۳۰</button>
+</div>
+</div>
+<!-- Categories Summary -->
+<div class="bg-white dark:bg-card-dark border border-gray-200 dark:border-white/5 rounded-2xl p-6 flex-1">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6">تفکیک دسته‌بندی</h3>
+<div class="space-y-4">
+<!-- Item -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-blue-500"></span>
+<span class="text-gray-300">سلامت</span>
+</div>
+<span class="text-white font-bold">۳۵٪</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-blue-500 w-[35%] rounded-full"></div>
+</div>
+</div>
+<!-- Item -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-purple-500"></span>
+<span class="text-gray-300">خانواده</span>
+</div>
+<span class="text-white font-bold">۲۵٪</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-purple-500 w-[25%] rounded-full"></div>
+</div>
+</div>
+<!-- Item -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-amber-500"></span>
+<span class="text-gray-300">کار</span>
+</div>
+<span class="text-white font-bold">۳۰٪</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-amber-500 w-[30%] rounded-full"></div>
+</div>
+</div>
+<!-- Item -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-teal-500"></span>
+<span class="text-gray-300">شخصی</span>
+</div>
+<span class="text-white font-bold">۱۰٪</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-teal-500 w-[10%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

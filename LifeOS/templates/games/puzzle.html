@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}پازل ۱۵{% endblock %}
+
+{% block extra_css %}
+<style>
+.puzzle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.puzzle-tile{background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;padding:8px}
+.puzzle-tile.empty{background:transparent}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="game-card">
+  <div class="game-title">🔢 پازل ۱۵</div>
+  <div id="puzzleGrid" class="puzzle-grid mt-4"></div>
+  <div class="mt-4 text-center"><button class="btn-primary" id="puzzleNew">بازی جدید</button></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let tiles=[], emptyPos=15, movesLocal=0; function init(){ tiles=Array.from({length:16},(_,i)=>i===15?0:i+1); shuffle(30); render(); }
+function shuffle(n){ for(let i=0;i<n;i++){ const val=getValidMoves(); const m=val[Math.floor(Math.random()*val.length)]; [tiles[emptyPos], tiles[m]]=[tiles[m], tiles[emptyPos]]; emptyPos=m; } }
+function getValidMoves(){ const row=Math.floor(emptyPos/4); const col=emptyPos%4; const res=[]; if (row>0) res.push(emptyPos-4); if (row<3) res.push(emptyPos+4); if (col>0) res.push(emptyPos-1); if (col<3) res.push(emptyPos+1); return res; }
+function render(){ const grid=document.getElementById('puzzleGrid'); grid.innerHTML=''; tiles.forEach((t,idx)=>{ const d=document.createElement('div'); d.className = t===0? 'puzzle-tile empty' : 'puzzle-tile'; d.textContent = t===0 ? '' : t; d.onclick = ()=>moveTile(idx); grid.appendChild(d); }); }
+function moveTile(pos){ if (!getValidMoves().includes(pos)) return; [tiles[emptyPos],tiles[pos]]=[tiles[pos],tiles[emptyPos]]; emptyPos=pos; movesLocal++; render(); }
+init(); document.addEventListener('click',e=>{ if (e.target && e.target.id==='puzzleNew'){ init(); } });
+</script>
+{% endblock %}

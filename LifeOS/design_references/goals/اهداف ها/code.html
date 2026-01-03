@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>اهداف و چالش‌ها | Life OS</title>
+<!-- Fonts: Manrope for Numbers/English, Vazirmatn for Persian -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Vazirmatn:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19c3e6",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#111e21",
+                        "surface-dark": "#1a2a2e", // Slightly lighter than bg for cards
+                        "surface-highlight": "#23363b",
+                    },
+                    fontFamily: {
+                        "display": ["Vazirmatn", "Manrope", "sans-serif"],
+                        "body": ["Vazirmatn", "Manrope", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111e21; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #23363b; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #19c3e6; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Side Navigation (RTL: First element appears on Right) -->
+<aside class="w-20 lg:w-72 flex-shrink-0 flex flex-col justify-between border-l border-white/5 bg-background-dark h-full p-4 overflow-y-auto hidden md:flex">
+<div class="flex flex-col gap-8">
+<!-- User Profile -->
+<div class="flex items-center gap-4 px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 ring-2 ring-white/10" data-alt="Portrait of an adult man with a beard looking calm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCywkazDumqwOe01utG2MpkbzVjsXEVGnegyj9OZiTQyuRL2ohydHrY59v5Q75M04-H6T4aCrpmswp4C3yV0HZUiO_JKz_b4mopBdrzAHTFMh2IUaNr71kWpfZmj7gBfCF5xQK2Jlw6ChQ7lIAdhf2j7VkIw77gGBDdKxZTm_RPaR4lfaBnxoFI4Aw2Qn3WraSNQ5FJIV7R-VVYW0nTDMt9ZksZmX10T_IZ68-dLvppftgI-FEOGWzYRqFH1u5OPwsr5jh6FemXDTYd");'></div>
+<div class="hidden lg:flex flex-col">
+<h1 class="text-white text-lg font-bold leading-normal">Life OS</h1>
+<p class="text-slate-400 text-sm font-normal">سلام پدرام</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white">dashboard</span>
+<span class="hidden lg:block text-slate-400 group-hover:text-white text-base font-medium">داشبورد</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">flag</span>
+<span class="hidden lg:block text-base font-bold">اهداف و چالش‌ها</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white">calendar_month</span>
+<span class="hidden lg:block text-slate-400 group-hover:text-white text-base font-medium">تقویم</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white">edit_note</span>
+<span class="hidden lg:block text-slate-400 group-hover:text-white text-base font-medium">یادداشت‌ها</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white">settings</span>
+<span class="hidden lg:block text-slate-400 group-hover:text-white text-base font-medium">تنظیمات</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 h-full overflow-y-auto overflow-x-hidden relative">
+<div class="container mx-auto max-w-7xl p-4 lg:p-8 flex flex-col gap-8 pb-24">
+<!-- Page Heading & Date -->
+<div class="flex flex-wrap items-center justify-between gap-4 animate-fade-in-up">
+<div class="flex flex-col gap-2">
+<h1 class="text-3xl lg:text-4xl font-black text-white tracking-tight">اهداف و چالش‌ها</h1>
+<p class="text-slate-400 text-base font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">calendar_today</span>
+                            ۱۴ مرداد ۱۴۰۳ | امروز بهترین فرصت برای پیشرفته
+                        </p>
+</div>
+<button class="flex items-center gap-2 bg-primary hover:bg-[#15a3c2] text-background-dark px-6 py-3 rounded-xl font-bold transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">add</span>
+<span>هدف جدید</span>
+</button>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
+<!-- Stat 1 -->
+<div class="bg-surface-dark p-6 rounded-2xl border border-white/5 flex flex-col gap-3 relative overflow-hidden group hover:border-primary/30 transition-all">
+<div class="absolute top-0 left-0 w-24 h-24 bg-primary/10 rounded-full blur-2xl -translate-x-1/2 -translate-y-1/2"></div>
+<div class="flex justify-between items-start z-10">
+<div class="p-2 bg-white/5 rounded-lg text-primary">
+<span class="material-symbols-outlined">donut_large</span>
+</div>
+<span class="text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded text-xs font-bold">+۲٪ رشد</span>
+</div>
+<div class="flex flex-col gap-1 z-10">
+<p class="text-slate-400 text-sm font-medium">پیشرفت کلی زندگی</p>
+<h3 class="text-3xl font-black text-white">۷۸٪</h3>
+</div>
+<div class="w-full bg-white/10 rounded-full h-1.5 mt-2">
+<div class="bg-primary h-1.5 rounded-full" style="width: 78%"></div>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-surface-dark p-6 rounded-2xl border border-white/5 flex flex-col gap-3 relative overflow-hidden group hover:border-primary/30 transition-all">
+<div class="flex justify-between items-start z-10">
+<div class="p-2 bg-white/5 rounded-lg text-primary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 z-10">
+<p class="text-slate-400 text-sm font-medium">چالش‌های فعال</p>
+<h3 class="text-3xl font-black text-white">۵</h3>
+</div>
+<p class="text-xs text-slate-500 mt-2">۲ چالش نیازمند توجه امروز</p>
+</div>
+<!-- Stat 3 -->
+<div class="bg-surface-dark p-6 rounded-2xl border border-white/5 flex flex-col gap-3 relative overflow-hidden group hover:border-primary/30 transition-all">
+<div class="flex justify-between items-start z-10">
+<div class="p-2 bg-white/5 rounded-lg text-primary">
+<span class="material-symbols-outlined">local_fire_department</span>
+</div>
+<span class="text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded text-xs font-bold">+۱ روز</span>
+</div>
+<div class="flex flex-col gap-1 z-10">
+<p class="text-slate-400 text-sm font-medium">روزهای متوالی</p>
+<h3 class="text-3xl font-black text-white">۱۲</h3>
+</div>
+<p class="text-xs text-slate-500 mt-2">رکورد قبلی: ۱۴ روز</p>
+</div>
+</div>
+<!-- Featured Section: Current Main Focus -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 h-auto lg:h-[400px]">
+<!-- Large Hero Card -->
+<div class="lg:col-span-2 relative rounded-3xl overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Close up of running shoes on asphalt during sunrise" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDKRr4badLlMdVZ9p6sZPR3iGfvd5gaC2Bfr25M01Su9piKdQ6hWkH2yl5Z4FgeCVBY6jB6ImMRj6ux-Lx2HqjL8WWOOytGnmB4DMGOLh_42tZOPrkNdCFsfSpQ-7-9a7dsb1cmM1NA_0GhFZZv2A7UPKQ9bdWYxG_koNP94r-oQs1mfx3V49Sa4_Z3UBsLIRh5Pv3cTeFnWNN7ufg7zDNTtWLUE-DSEhcGz0NFu-ApIbTXQhEkUsosUArdNzxekkj4_12KqEkrmB5y");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/60 to-transparent"></div>
+<div class="absolute bottom-0 w-full p-6 lg:p-8 flex flex-col gap-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary text-background-dark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">تمرکز اصلی</span>
+<span class="bg-black/40 backdrop-blur-md text-white border border-white/10 text-xs font-medium px-3 py-1 rounded-full">سلامتی</span>
+</div>
+<h2 class="text-3xl lg:text-4xl font-bold text-white leading-tight max-w-lg">آمادگی برای ماراتن تهران</h2>
+<div class="flex flex-col gap-2 w-full max-w-md">
+<div class="flex justify-between text-sm font-medium text-slate-200">
+<span>پیشرفت برنامه تمرینی</span>
+<span>۶۵٪</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full backdrop-blur-sm overflow-hidden">
+<div class="bg-primary h-full rounded-full relative" style="width: 65%">
+<div class="absolute right-0 top-0 bottom-0 w-full animate-pulse bg-white/20"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 mt-2">
+<button class="bg-white text-background-dark px-5 py-2.5 rounded-lg text-sm font-bold hover:bg-slate-200 transition-colors">ثبت فعالیت امروز</button>
+<button class="bg-white/10 backdrop-blur-md text-white border border-white/10 px-5 py-2.5 rounded-lg text-sm font-bold hover:bg-white/20 transition-colors">مشاهده برنامه</button>
+</div>
+</div>
+</div>
+<!-- Daily Tasks / Active Challenges List -->
+<div class="lg:col-span-1 bg-surface-dark rounded-3xl border border-white/5 p-6 flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold text-white">چالش‌های امروز</h3>
+<span class="text-xs font-medium text-slate-400 bg-white/5 px-2 py-1 rounded">۱۴ مرداد</span>
+</div>
+<div class="flex flex-col gap-3 overflow-y-auto pr-1 -mr-2 flex-1">
+<!-- Task Item 1 -->
+<div class="group flex items-center gap-3 p-3 rounded-xl bg-surface-highlight hover:bg-white/5 border border-transparent hover:border-primary/20 transition-all cursor-pointer">
+<div class="flex items-center justify-center w-6 h-6 rounded-full border-2 border-primary bg-primary text-background-dark">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<div class="flex flex-col flex-1">
+<span class="text-white text-sm font-bold line-through opacity-50">۳۰ دقیقه دویدن صبحگاهی</span>
+<span class="text-primary text-xs">تکمیل شده • ۶:۳۰ صبح</span>
+</div>
+</div>
+<!-- Task Item 2 -->
+<div class="group flex items-center gap-3 p-3 rounded-xl bg-background-dark hover:bg-surface-highlight border border-white/5 hover:border-primary/20 transition-all cursor-pointer">
+<div class="flex items-center justify-center w-6 h-6 rounded-full border-2 border-slate-600 group-hover:border-primary transition-colors"></div>
+<div class="flex flex-col flex-1">
+<span class="text-white text-sm font-medium group-hover:text-primary transition-colors">مطالعه کتاب (۲۰ صفحه)</span>
+<span class="text-slate-500 text-xs">عادت روزانه • اولویت بالا</span>
+</div>
+</div>
+<!-- Task Item 3 -->
+<div class="group flex items-center gap-3 p-3 rounded-xl bg-background-dark hover:bg-surface-highlight border border-white/5 hover:border-primary/20 transition-all cursor-pointer">
+<div class="flex items-center justify-center w-6 h-6 rounded-full border-2 border-slate-600 group-hover:border-primary transition-colors"></div>
+<div class="flex flex-col flex-1">
+<span class="text-white text-sm font-medium group-hover:text-primary transition-colors">وقت با کیفیت با خانواده</span>
+<span class="text-slate-500 text-xs">بازی فکری • عصر</span>
+</div>
+</div>
+<!-- Task Item 4 -->
+<div class="group flex items-center gap-3 p-3 rounded-xl bg-background-dark hover:bg-surface-highlight border border-white/5 hover:border-primary/20 transition-all cursor-pointer">
+<div class="flex items-center justify-center w-6 h-6 rounded-full border-2 border-slate-600 group-hover:border-primary transition-colors"></div>
+<div class="flex flex-col flex-1">
+<span class="text-white text-sm font-medium group-hover:text-primary transition-colors">مدیتیشن و تنفس</span>
+<span class="text-slate-500 text-xs">قبل خواب • ۱۰ دقیقه</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Goal Categories Grid -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h2 class="text-xl lg:text-2xl font-bold text-white">دسته‌بندی‌های پیشرفت</h2>
+<button class="text-primary text-sm font-bold hover:underline flex items-center gap-1">
+                            مشاهده همه
+                            <span class="material-symbols-outlined text-lg">arrow_back</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Category Card: Finance (Usually excluded but general "Growth" included) -> Let's do Learning -->
+<div class="bg-surface-dark p-5 rounded-2xl border border-white/5 hover:border-primary/30 transition-all group flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="bg-blue-500/10 p-3 rounded-xl text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">school</span>
+</div>
+<span class="text-slate-500 text-xs font-manrope">2 Goals</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1">یادگیری و توسعه</h3>
+<p class="text-slate-400 text-sm">زبان انگلیسی، مهارت فنی</p>
+</div>
+<div class="mt-auto pt-2">
+<div class="flex justify-between text-xs text-slate-300 mb-1">
+<span>پیشرفت</span>
+<span>۴۵٪</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full">
+<div class="bg-blue-400 h-1.5 rounded-full" style="width: 45%"></div>
+</div>
+</div>
+</div>
+<!-- Category Card: Family -->
+<div class="bg-surface-dark p-5 rounded-2xl border border-white/5 hover:border-primary/30 transition-all group flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="bg-purple-500/10 p-3 rounded-xl text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">diversity_1</span>
+</div>
+<span class="text-slate-500 text-xs font-manrope">3 Goals</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1">خانواده و روابط</h3>
+<p class="text-slate-400 text-sm">سفر آخر هفته، تماس با والدین</p>
+</div>
+<div class="mt-auto pt-2">
+<div class="flex justify-between text-xs text-slate-300 mb-1">
+<span>پیشرفت</span>
+<span>۸۰٪</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full">
+<div class="bg-purple-400 h-1.5 rounded-full" style="width: 80%"></div>
+</div>
+</div>
+</div>
+<!-- Category Card: Health (Secondary) -->
+<div class="bg-surface-dark p-5 rounded-2xl border border-white/5 hover:border-primary/30 transition-all group flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="bg-emerald-500/10 p-3 rounded-xl text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<span class="text-slate-500 text-xs font-manrope">1 Goal</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1">رژیم غذایی</h3>
+<p class="text-slate-400 text-sm">حذف شکر، نوشیدن آب</p>
+</div>
+<div class="mt-auto pt-2">
+<div class="flex justify-between text-xs text-slate-300 mb-1">
+<span>پیشرفت</span>
+<span>۳۰٪</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full">
+<div class="bg-emerald-400 h-1.5 rounded-full" style="width: 30%"></div>
+</div>
+</div>
+</div>
+<!-- Category Card: Personal -->
+<div class="bg-surface-dark p-5 rounded-2xl border border-white/5 hover:border-primary/30 transition-all group flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="bg-orange-500/10 p-3 rounded-xl text-orange-400 group-hover:bg-orange-500 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<span class="text-slate-500 text-xs font-manrope">4 Goals</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1">ذهن آگاهی</h3>
+<p class="text-slate-400 text-sm">پادکست، نوشتن روزانه</p>
+</div>
+<div class="mt-auto pt-2">
+<div class="flex justify-between text-xs text-slate-300 mb-1">
+<span>پیشرفت</span>
+<span>۶۰٪</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full">
+<div class="bg-orange-400 h-1.5 rounded-full" style="width: 60%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent History / Milestone Section -->
+<div class="bg-surface-dark rounded-2xl border border-white/5 p-6">
+<h2 class="text-xl font-bold text-white mb-4">دستاوردهای اخیر</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="text-slate-500 text-sm border-b border-white/5">
+<th class="pb-3 font-medium">عنوان هدف</th>
+<th class="pb-3 font-medium">دسته‌بندی</th>
+<th class="pb-3 font-medium">تاریخ تکمیل</th>
+<th class="pb-3 font-medium">وضعیت</th>
+</tr>
+</thead>
+<tbody class="text-slate-300">
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="py-4 font-bold text-white flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                                        تکمیل دوره آموزشی مدیریت زمان
+                                    </td>
+<td class="py-4">
+<span class="bg-blue-500/10 text-blue-400 px-2 py-1 rounded text-xs">یادگیری</span>
+</td>
+<td class="py-4 font-manrope text-sm">1403/05/10</td>
+<td class="py-4">
+<span class="flex items-center gap-1 text-emerald-400 text-xs font-bold">
+<span class="material-symbols-outlined text-sm">emoji_events</span>
+                                            انجام شد
+                                        </span>
+</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="py-4 font-bold text-white flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                                        دویدن ۵ کیلومتر بدون توقف
+                                    </td>
+<td class="py-4">
+<span class="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded text-xs">سلامتی</span>
+</td>
+<td class="py-4 font-manrope text-sm">1403/05/08</td>
+<td class="py-4">
+<span class="flex items-center gap-1 text-emerald-400 text-xs font-bold">
+<span class="material-symbols-outlined text-sm">emoji_events</span>
+                                            انجام شد
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

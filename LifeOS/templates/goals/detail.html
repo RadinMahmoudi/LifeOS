@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ goal.title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold">{{ goal.title }}</h1>
+        <div class="flex gap-2">
+            <a href="{% url 'goals:edit' goal.pk %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+                ویرایش
+            </a>
+            <a href="{% url 'goals:delete' goal.pk %}" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition">
+                حذف
+            </a>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <p class="text-gray-600 mb-4">{{ goal.description|linebreaks }}</p>
+        
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+                <span class="text-gray-600">نوع هدف:</span>
+                <span class="font-semibold">{{ goal.get_goal_type_display }}</span>
+            </div>
+            <div>
+                <span class="text-gray-600">تاریخ شروع:</span>
+                <span class="font-semibold">{{ goal.start_date }}</span>
+            </div>
+            <div>
+                <span class="text-gray-600">تاریخ هدف:</span>
+                <span class="font-semibold">{{ goal.target_date }}</span>
+            </div>
+            <div>
+                <span class="text-gray-600">وضعیت:</span>
+                <span class="font-semibold {% if goal.is_completed %}text-green-600{% else %}text-blue-600{% endif %}">
+                    {% if goal.is_completed %}✓ تکمیل شده{% else %}در حال انجام{% endif %}
+                </span>
+            </div>
+        </div>
+        
+        {% if goal.target_value %}
+        <div class="mb-4">
+            <div class="flex justify-between mb-2">
+                <span class="font-semibold">پیشرفت</span>
+                <span class="text-blue-600 font-bold">{{ goal.get_progress_percentage }}%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-4">
+                <div class="bg-blue-600 h-4 rounded-full" style="width: {{ goal.get_progress_percentage }}%"></div>
+            </div>
+            <p class="text-sm text-gray-600 mt-2">{{ goal.current_value }} / {{ goal.target_value }}</p>
+        </div>
+        
+        <!-- Update Progress Form -->
+        {% if not goal.is_completed %}
+        <div class="border-t pt-4 mt-4">
+            <h3 class="font-semibold mb-2">به‌روزرسانی پیشرفت</h3>
+            <form method="post" action="{% url 'goals:update_progress' goal.pk %}" class="flex gap-2">
+                {% csrf_token %}
+                <input type="number" name="current_value" value="{{ goal.current_value }}" min="0" max="{{ goal.target_value }}" class="border rounded px-3 py-2 w-32">
+                <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">
+                    بروزرسانی
+                </button>
+            </form>
+        </div>
+        {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}بازی N-Back{% endblock %}
+
+{% block extra_css %}
+<style>
+.nback-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:1rem auto}
+.nback-cell{background:#0b1620;border-radius:8px;height:0;padding-bottom:100%}
+.nback-cell.active{background:linear-gradient(135deg,#667eea,#764ba2)}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="game-card">
+  <div class="game-title">🧠 بازی N-Back</div>
+  <div id="nbackGrid" class="nback-grid mt-4"></div>
+  <div class="mt-4 text-center"><button class="btn-primary" id="nbackStart">شروع</button></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let n=1, seq=[], round=0, playing=false; function createGrid(){ const g=document.getElementById('nbackGrid'); g.innerHTML=''; for (let i=0;i<9;i++){ const c=document.createElement('div'); c.className='nback-cell'; g.appendChild(c);} }
+async function play(){ if (playing) return; playing=true; seq=[]; round=0; await nextRound(); }
+async function nextRound(){ if (round>=20){ playing=false; alert('تمام شد'); return;} round++; const pos=Math.floor(Math.random()*9); seq.push(pos); const cells=document.querySelectorAll('.nback-cell'); cells.forEach(c=>c.classList.remove('active')); cells[pos].classList.add('active'); setTimeout(()=>{ cells[pos].classList.remove('active'); if (playing) setTimeout(()=>nextRound(),600); },1000); }
+createGrid(); document.addEventListener('click', e=>{ if (e.target && e.target.id==='nbackStart') play(); });
+</script>
+{% endblock %}

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>داشبورد زندگی</title>
+<!-- Fonts: Manrope for numbers/English, Vazirmatn for Persian -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Vazirmatn:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#11b4d4",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101f22",
+                        "card-dark": "#192f33",
+                        "card-hover": "#234248",
+                        "text-secondary": "#92c0c9",
+                    },
+                    fontFamily: {
+                        "display": ["Vazirmatn", "Manrope", "sans-serif"],
+                        "body": ["Vazirmatn", "Manrope", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101f22; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #234248; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #11b4d4; 
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden antialiased selection:bg-primary/30 selection:text-primary">
+<div class="flex h-screen w-full flex-row overflow-hidden">
+<!-- Sidebar (Right Aligned due to RTL) -->
+<aside class="hidden w-72 flex-col justify-between border-l border-[#234248] bg-[#111f22] p-6 lg:flex overflow-y-auto">
+<div class="flex flex-col gap-8">
+<!-- User Profile -->
+<div class="flex items-center gap-4">
+<div class="relative size-12 shrink-0 overflow-hidden rounded-full border-2 border-[#234248]">
+<img class="h-full w-full object-cover" data-alt="Portrait of a middle-aged man smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaCxSEdwB6XVMdbBZd5mbdzym925WgsHorRIH0aSRk-rSRngnmYKG6jpehnlbm6Hjh9iV39ceZcMxCoRm6nRIDaFhMEgI0qE27fMjfR45lLuH2VSixr-s8vciKtjhXjr-UFyTOGznCBZIGx_DNaqK_XjltfTw3NC9o5Gm8hdyApkSzjNeYnkbioBB1vRCf3mhTqqObug-vwYGe9AzRAltKufEAjARJp4JVzX6SOUMI8gp7hhnq7JhtzvlCxmOr6pEMTxdoMDQ6Wg0_"/>
+</div>
+<div class="flex flex-col">
+<h1 class="text-base font-bold text-white leading-tight">پدرام رضایی</h1>
+<p class="text-xs font-medium text-text-secondary">سیستم زندگی v2.1</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2">
+<a class="group flex items-center gap-3 rounded-xl bg-[#234248] px-4 py-3 text-white transition-all hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/20" href="#">
+<span class="material-symbols-outlined fill">home</span>
+<span class="text-sm font-medium">خانه</span>
+</a>
+<a class="group flex items-center gap-3 rounded-xl px-4 py-3 text-text-secondary transition-all hover:bg-[#234248] hover:text-white" href="#">
+<span class="material-symbols-outlined">check_box</span>
+<span class="text-sm font-medium">کارها</span>
+</a>
+<a class="group flex items-center gap-3 rounded-xl px-4 py-3 text-text-secondary transition-all hover:bg-[#234248] hover:text-white" href="#">
+<span class="material-symbols-outlined">track_changes</span>
+<span class="text-sm font-medium">اهداف</span>
+</a>
+<a class="group flex items-center gap-3 rounded-xl px-4 py-3 text-text-secondary transition-all hover:bg-[#234248] hover:text-white" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="text-sm font-medium">روزنوشت</span>
+</a>
+<a class="group flex items-center gap-3 rounded-xl px-4 py-3 text-text-secondary transition-all hover:bg-[#234248] hover:text-white" href="#">
+<span class="material-symbols-outlined">family_restroom</span>
+<span class="text-sm font-medium">خانواده</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Actions -->
+<div class="flex flex-col gap-2 border-t border-[#234248] pt-6">
+<a class="group flex items-center gap-3 rounded-xl px-4 py-3 text-text-secondary transition-all hover:bg-[#234248] hover:text-white" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">تنظیمات</span>
+</a>
+<a class="group flex items-center gap-3 rounded-xl px-4 py-3 text-rose-400 transition-all hover:bg-rose-500/10" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">خروج</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-6 md:p-10 lg:p-12">
+<div class="mx-auto max-w-6xl flex flex-col gap-8">
+<!-- Page Heading -->
+<header class="flex flex-wrap items-end justify-between gap-4">
+<div class="flex flex-col gap-2">
+<h2 class="text-3xl md:text-4xl font-black tracking-tight text-white lg:text-5xl leading-tight">
+                            سلام بابا، <span class="text-primary">صبح بخیر</span>
+</h2>
+<div class="flex items-center gap-2 text-text-secondary">
+<span class="material-symbols-outlined text-yellow-400">wb_sunny</span>
+<span class="text-base font-medium">۲۴ مهر ۱۴۰۳ • تهران، آفتابی</span>
+</div>
+</div>
+<!-- Quick Action Button -->
+<button class="flex items-center gap-2 rounded-xl bg-[#234248] px-5 py-3 text-white hover:bg-[#2c525a] transition-colors shadow-lg">
+<span class="material-symbols-outlined">add</span>
+<span class="text-sm font-bold">یادداشت جدید</span>
+</button>
+</header>
+<!-- Top Grid: Focus & Quote -->
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+<!-- Focus Card (Takes up 2 cols) -->
+<div class="lg:col-span-2 relative flex flex-col justify-between overflow-hidden rounded-2xl bg-card-dark p-6 shadow-xl transition-transform hover:scale-[1.01] border border-transparent hover:border-[#234248]">
+<!-- Background decoration -->
+<div class="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-primary/5 blur-3xl"></div>
+<div class="flex flex-col md:flex-row gap-6 items-start md:items-center relative z-10">
+<div class="flex-1 space-y-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<div class="h-2 w-2 rounded-full bg-primary animate-pulse"></div>
+<p class="text-xs font-bold uppercase tracking-wider text-primary">تمرکز اصلی امروز</p>
+</div>
+<h3 class="text-2xl font-bold text-white leading-snug">نوشتن پروپوزال کاری برای پروژه آلفا</h3>
+<p class="mt-2 text-sm text-text-secondary leading-relaxed">باید تا قبل از ظهر پیش‌نویس اولیه آماده شود تا برای تیم ارسال گردد.</p>
+</div>
+<div class="flex items-center gap-3 pt-2">
+<button class="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-black hover:bg-[#3dd2f0] transition-colors">
+<span>شروع کار</span>
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</button>
+<span class="text-xs text-text-secondary">تخمین زمان: ۲ ساعت</span>
+</div>
+</div>
+<div class="w-full md:w-1/3 aspect-video rounded-xl bg-cover bg-center shadow-lg" data-alt="Modern minimal office desk workspace" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAMllPchbpIb5GBitJsJGx251gXLt4y-N1w7eJTg9YMg0ePFOe2v06FD-YlBMns1Sfqm4tdtn7bM8nAD4sV1vRdEuq3w6CkoAdiu4ir7L_XoDYAgOUD9fiSXS_aMvrsy6aVSfwm00OH00s_pnQQnwGksOzdVNZdXpVNajU7ofbsGKsLsxamH9TctibVIy2nlpYMoJiGFSaZvA7V42b7cSLF2BQ8E0OE4b5y10v-_ua8A5UibSb4iOnfxVHdueg_gjnUNIQ-tsFt0zZY');">
+</div>
+</div>
+</div>
+<!-- Daily Quote / Insight -->
+<div class="relative flex flex-col justify-center rounded-2xl bg-gradient-to-br from-[#192f33] to-[#122428] p-8 text-center shadow-lg border border-[#234248]">
+<span class="material-symbols-outlined absolute left-4 top-4 text-4xl text-[#234248]/50">format_quote</span>
+<div class="relative z-10 flex flex-col items-center gap-4">
+<p class="text-lg font-medium leading-loose text-white md:text-xl">
+                                "رشد تدریجی و پیوسته، بسیار ارزشمندتر از کمال‌گرایی متوقف‌کننده است."
+                            </p>
+<div class="h-1 w-12 rounded-full bg-primary/30"></div>
+<p class="text-sm font-medium text-text-secondary">یادآوری روزانه</p>
+</div>
+</div>
+</div>
+<!-- Middle Section: Dashboard Widgets -->
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+<!-- Daily Checklist -->
+<div class="flex flex-col rounded-2xl bg-card-dark p-6 shadow-md border border-[#234248]/50">
+<div class="mb-4 flex items-center justify-between">
+<h3 class="flex items-center gap-2 text-lg font-bold text-white">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+                                برنامه امروز
+                            </h3>
+<button class="rounded-lg p-1 text-text-secondary hover:bg-[#234248] hover:text-white transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<!-- Checklist Item 1 -->
+<label class="group flex cursor-pointer items-center gap-3 rounded-xl p-3 hover:bg-[#234248] transition-colors">
+<div class="relative flex items-center">
+<input class="peer h-5 w-5 cursor-pointer appearance-none rounded-md border-2 border-[#325e67] bg-transparent checked:border-primary checked:bg-primary transition-all hover:border-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span class="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[16px] text-black opacity-0 peer-checked:opacity-100 pointer-events-none">check</span>
+</div>
+<span class="flex-1 text-sm font-medium text-white decoration-slate-500 peer-checked:text-text-secondary peer-checked:line-through transition-colors">باشگاه ورزشی (۴۵ دقیقه)</span>
+<span class="text-xs text-text-secondary bg-[#111f22] px-2 py-1 rounded">۸:۰۰</span>
+</label>
+<!-- Checklist Item 2 -->
+<label class="group flex cursor-pointer items-center gap-3 rounded-xl p-3 hover:bg-[#234248] transition-colors">
+<div class="relative flex items-center">
+<input class="peer h-5 w-5 cursor-pointer appearance-none rounded-md border-2 border-[#325e67] bg-transparent checked:border-primary checked:bg-primary transition-all hover:border-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span class="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[16px] text-black opacity-0 peer-checked:opacity-100 pointer-events-none">check</span>
+</div>
+<span class="flex-1 text-sm font-medium text-white decoration-slate-500 peer-checked:text-text-secondary peer-checked:line-through transition-colors">کار عمیق: بررسی گزارش‌ها</span>
+<span class="text-xs text-text-secondary bg-[#111f22] px-2 py-1 rounded">۱۰:۳۰</span>
+</label>
+<!-- Checklist Item 3 -->
+<label class="group flex cursor-pointer items-center gap-3 rounded-xl p-3 hover:bg-[#234248] transition-colors">
+<div class="relative flex items-center">
+<input checked="" class="peer h-5 w-5 cursor-pointer appearance-none rounded-md border-2 border-[#325e67] bg-transparent checked:border-primary checked:bg-primary transition-all hover:border-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span class="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[16px] text-black opacity-0 peer-checked:opacity-100 pointer-events-none">check</span>
+</div>
+<span class="flex-1 text-sm font-medium text-white decoration-slate-500 peer-checked:text-text-secondary peer-checked:line-through transition-colors">تماس با مشاور املاک</span>
+<span class="text-xs text-primary/80 bg-primary/10 px-2 py-1 rounded">انجام شد</span>
+</label>
+<!-- Checklist Item 4 -->
+<label class="group flex cursor-pointer items-center gap-3 rounded-xl p-3 hover:bg-[#234248] transition-colors">
+<div class="relative flex items-center">
+<input class="peer h-5 w-5 cursor-pointer appearance-none rounded-md border-2 border-[#325e67] bg-transparent checked:border-primary checked:bg-primary transition-all hover:border-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span class="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[16px] text-black opacity-0 peer-checked:opacity-100 pointer-events-none">check</span>
+</div>
+<span class="flex-1 text-sm font-medium text-white decoration-slate-500 peer-checked:text-text-secondary peer-checked:line-through transition-colors">دنبال بچه‌ها رفتن از مدرسه</span>
+<span class="text-xs text-text-secondary bg-[#111f22] px-2 py-1 rounded">۱۴:۳۰</span>
+</label>
+</div>
+</div>
+<!-- Goals Progress -->
+<div class="flex flex-col rounded-2xl bg-card-dark p-6 shadow-md border border-[#234248]/50">
+<div class="mb-6 flex items-center justify-between">
+<h3 class="flex items-center gap-2 text-lg font-bold text-white">
+<span class="material-symbols-outlined text-primary">flag</span>
+                                پیشرفت اهداف
+                            </h3>
+<a class="text-xs font-medium text-primary hover:text-[#7cdcec]" href="#">مشاهده همه</a>
+</div>
+<div class="flex flex-col gap-6">
+<!-- Goal 1 -->
+<div class="group">
+<div class="mb-2 flex justify-between text-sm">
+<span class="font-medium text-white">سلامتی و ورزش</span>
+<span class="text-text-secondary">۸۰٪</span>
+</div>
+<div class="h-2.5 w-full overflow-hidden rounded-full bg-[#111f22]">
+<div class="h-full w-[80%] rounded-full bg-gradient-to-l from-primary to-[#0d8ca5] shadow-[0_0_10px_rgba(17,180,212,0.5)] transition-all duration-500 group-hover:brightness-110"></div>
+</div>
+<p class="mt-1 text-xs text-text-secondary">۴ جلسه تمرین در این هفته</p>
+</div>
+<!-- Goal 2 -->
+<div class="group">
+<div class="mb-2 flex justify-between text-sm">
+<span class="font-medium text-white">مطالعه شخصی</span>
+<span class="text-text-secondary">۴۵٪</span>
+</div>
+<div class="h-2.5 w-full overflow-hidden rounded-full bg-[#111f22]">
+<div class="h-full w-[45%] rounded-full bg-gradient-to-l from-purple-400 to-purple-600 shadow-[0_0_10px_rgba(167,139,250,0.5)] transition-all duration-500 group-hover:brightness-110"></div>
+</div>
+<p class="mt-1 text-xs text-text-secondary">کتاب فعلی: هنر شفاف اندیشیدن</p>
+</div>
+<!-- Goal 3 -->
+<div class="group">
+<div class="mb-2 flex justify-between text-sm">
+<span class="font-medium text-white">زمان با کیفیت خانواده</span>
+<span class="text-text-secondary">۶۰٪</span>
+</div>
+<div class="h-2.5 w-full overflow-hidden rounded-full bg-[#111f22]">
+<div class="h-full w-[60%] rounded-full bg-gradient-to-l from-emerald-400 to-emerald-600 shadow-[0_0_10px_rgba(52,211,153,0.5)] transition-all duration-500 group-hover:brightness-110"></div>
+</div>
+<p class="mt-1 text-xs text-text-secondary">برنامه آخر هفته هنوز تنظیم نشده</p>
+</div>
+</div>
+</div>
+<!-- Family & Notes Stack -->
+<div class="flex flex-col gap-6">
+<!-- Family Widget -->
+<div class="relative flex flex-1 flex-col justify-end overflow-hidden rounded-2xl bg-gray-800 p-6 shadow-md group">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Happy family walking in park" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB9PTW7l3cYs-7AN1zHgvXdKQKT_lj3TRozbxpLAbCPIXmVtMc2ygsauSQY3PKArs3C7FfwE4zOBkeWg1VaWr2BwOQK7tfi3gwzJ0teWkYH4O9_-8wBlReNEGR__RDE4TnZn2BJctT9wTPpT9Vtnl-MfrJoWDeGiWEujvOx41hBK5x3dWT4ZYby4DBMZYtIqnf1pEjuXCE-rz3QlwvIoRrmkF0mlRrd9sQ0Q1OtS37ATs1nlquU1iop8ReZjUKqzQnYoU7sJ_vobMGz');"></div>
+<div class="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+<div class="relative z-20">
+<div class="mb-2 inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-sm text-white">event</span>
+<span class="text-xs font-bold text-white">امشب</span>
+</div>
+<h4 class="text-lg font-bold text-white">شام خانوادگی در رستوران نارنج</h4>
+<p class="text-sm text-gray-300">ساعت ۲۰:۰۰ • میز رزرو شده</p>
+</div>
+</div>
+<!-- Quick Notes -->
+<div class="flex-1 rounded-2xl bg-card-dark p-6 shadow-md border border-[#234248]/50">
+<h3 class="mb-3 flex items-center gap-2 text-sm font-bold text-text-secondary uppercase tracking-wider">
+<span class="material-symbols-outlined text-lg">edit_note</span>
+                                یادداشت‌های اخیر
+                            </h3>
+<div class="space-y-3">
+<div class="cursor-pointer rounded-lg border-r-2 border-primary bg-[#111f22] p-3 transition-colors hover:bg-[#1a2c30]">
+<p class="line-clamp-1 text-sm font-medium text-white">ایده برای بازسازی اتاق کار</p>
+<p class="text-xs text-text-secondary">دیروز</p>
+</div>
+<div class="cursor-pointer rounded-lg border-r-2 border-purple-500 bg-[#111f22] p-3 transition-colors hover:bg-[#1a2c30]">
+<p class="line-clamp-1 text-sm font-medium text-white">لیست خرید لوازم تحریر بچه‌ها</p>
+<p class="text-xs text-text-secondary">۲ ساعت پیش</p>
+</div>
+</div>
+<button class="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-[#234248] py-2 text-xs font-medium text-text-secondary hover:bg-[#234248] hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+                                یادداشت سریع
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation (Bottom Bar) -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around border-t border-[#234248] bg-[#111f22]/95 px-4 py-3 backdrop-blur-lg lg:hidden">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill">home</span>
+<span class="text-[10px] font-medium">خانه</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-secondary" href="#">
+<span class="material-symbols-outlined">check_box</span>
+<span class="text-[10px] font-medium">کارها</span>
+</a>
+<div class="relative -top-6">
+<button class="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-black shadow-[0_0_15px_rgba(17,180,212,0.4)]">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-text-secondary" href="#">
+<span class="material-symbols-outlined">track_changes</span>
+<span class="text-[10px] font-medium">اهداف</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-secondary" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="text-[10px] font-medium">منو</span>
+</a>
+</nav>
+</body></html>

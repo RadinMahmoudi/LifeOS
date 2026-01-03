@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}انواع فعالیت{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">انواع فعالیت</h1>
+    <div class="flex gap-2">
+        <a href="{% url 'activities:type_create' %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+            افزودن نوع جدید
+        </a>
+        <form method="post" action="{% url 'activities:type_create_defaults' %}">
+            {% csrf_token %}
+            <button type="submit" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition">ایجاد نمونه‌ها</button>
+        </form>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6">
+    {% if activity_types %}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {% for type in activity_types %}
+        <div class="border border-gray-200 rounded-lg p-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded flex items-center justify-center" style="background-color: {{ type.color }};">
+                    <span class="text-white">{{ type.icon|default:"•" }}</span>
+                </div>
+                <div>
+                    <h3 class="font-semibold">{{ type.name }}</h3>
+                    {% if type.name_en %}
+                    <p class="text-sm text-gray-500">{{ type.name_en }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-gray-500 text-center py-8">هیچ نوع فعالیتی وجود ندارد.</p>
+    {% endif %}
+</div>
+{% endblock %}
+

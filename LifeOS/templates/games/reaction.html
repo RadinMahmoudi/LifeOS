@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}بازی واکنش سریع{% endblock %}
+
+{% block extra_css %}
+<style>
+.reaction-area{min-height:220px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#0b1620,#071014);color:white}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="game-card">
+  <div class="game-title">⚡ واکنش سریع</div>
+  <div id="reactionArea" class="reaction-area mt-4"><div id="reactionMessage">روی صفحه کلیک کنید تا شروع شود</div></div>
+  <div class="mt-4 text-center"><button class="btn-primary" id="reactionReset">شروع مجدد</button></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let gameState='idle', startTime=0, timeout=null, attempts=[]; const area=document.getElementById('reactionArea'); const msg=document.getElementById('reactionMessage'); area.addEventListener('click',handleClick);
+function handleClick(){ if (gameState==='idle') startWaiting(); else if (gameState==='waiting') tooEarly(); else if (gameState==='ready') record(); }
+function startWaiting(){ gameState='waiting'; area.style.background='linear-gradient(135deg,#ef4444,#dc2626)'; msg.textContent='صبر کنید...'; timeout=setTimeout(showTarget,2000+Math.random()*2500); }
+function showTarget(){ gameState='ready'; area.style.background='linear-gradient(135deg,#22c55e,#16a34a)'; startTime=Date.now(); msg.textContent='کلیک کنید!'; }
+function tooEarly(){ clearTimeout(timeout); gameState='idle'; area.style.background=''; msg.textContent='❌ خیلی زود بود!'; setTimeout(()=>msg.textContent='روی صفحه کلیک کنید',1500); }
+function record(){ const rt=Date.now()-startTime; attempts.push(rt); gameState='idle'; area.style.background=''; msg.textContent=`✅ ${rt}ms`; if (attempts.length>=5){ const avg=Math.round(attempts.reduce((a,b)=>a+b)/attempts.length); alert('میانگین: '+avg+'ms'); } }
+document.getElementById('reactionReset').addEventListener('click',()=>{ clearTimeout(timeout); attempts=[]; gameState='idle'; area.style.background=''; msg.textContent='روی صفحه کلیک کنید تا شروع شود'; });
+</script>
+{% endblock %}

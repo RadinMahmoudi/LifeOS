@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}چالش ریاضی{% endblock %}
+
+{% block extra_css %}
+<style>
+/* keep the CSS from the uploaded math template (slightly adjusted) */
+.math-display { background: white; padding: 2rem; border-radius: 18px; text-align: center; margin: 1.5rem 0; min-height: 160px; display:flex; align-items:center; justify-content:center; flex-direction:column }
+.math-question { font-size: 2.2rem; font-weight: 800; color: #667eea; margin-bottom: 1.2rem }
+.answer-input { font-size: 1.2rem; padding: .7rem 1rem; border: 2px solid #667eea; border-radius: 12px; text-align:center; width:140px }
+.stats-row{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.stat-item{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;padding:.8rem 1rem;border-radius:12px}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="game-card">
+  <h2 class="game-title">➗ چالش ریاضی</h2>
+  <div class="stats-row mt-3">
+    <div class="stat-item">سوال: <span id="questionNum">0/10</span></div>
+    <div class="stat-item">صحیح: <span id="correct">0</span></div>
+    <div class="stat-item">امتیاز: <span id="score">0</span></div>
+  </div>
+
+  <div class="math-display" id="mathDisplay">
+    <div class="math-question" id="question">آماده‌اید؟</div>
+    <div id="answerArea"></div>
+  </div>
+
+  <div class="text-center"><button class="btn-primary" id="startBtn">شروع بازی</button></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Minimal wiring using the uploaded logic (slimmed for in-page use)
+let mode='easy', currentQuestion=0, correctAnswers=0, score=0, currentAnswer=0, totalQuestions=10, qStart=0;
+function setQuestion(){
+  currentQuestion++;
+  document.getElementById('questionNum').textContent = `${currentQuestion}/${totalQuestions}`;
+  const a = Math.floor(Math.random()*20)+1, b = Math.floor(Math.random()*20)+1;
+  const ops = ['+','-','×']; const op = ops[Math.floor(Math.random()*ops.length)];
+  currentAnswer = op === '+' ? a+b : op === '-' ? a-b : a*b;
+  document.getElementById('question').textContent = `${a} ${op} ${b} = ؟`;
+  document.getElementById('answerArea').innerHTML = `<input id="answerInput" class="answer-input" type="number" placeholder="؟" autofocus>`;
+  qStart = Date.now();
+}
+document.addEventListener('click',(e)=>{
+  if (e.target && e.target.id === 'startBtn') { currentQuestion=0; correctAnswers=0; score=0; setQuestion(); }
+});
+document.addEventListener('keydown',(e)=>{
+  if (e.key==='Enter' && document.getElementById('answerInput')){
+    const val = parseInt(document.getElementById('answerInput').value);
+    const timeBonus = Math.max(0,10-Math.floor((Date.now()-qStart)/1000));
+    if (val === currentAnswer) { correctAnswers++; score += 10 + timeBonus; document.getElementById('correct').textContent = correctAnswers; }
+    document.getElementById('score').textContent = score;
+    if (currentQuestion >= totalQuestions) { alert('بازی تمام شد! امتیاز: ' + score); }
+    else setQuestion();
+  }
+});
+</script>
+{% endblock %}

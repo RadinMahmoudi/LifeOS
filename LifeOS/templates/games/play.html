@@ -1,0 +1,431 @@
+{% extends 'base.html' %}
+
+{% block title %}بازی{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Game card base */
+.game-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, rgba(17,27,29,0.9), rgba(10,18,20,0.9));
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 10px 30px rgba(2,7,9,0.6);
+  color: #f8fafc;
+}
+.game-card .game-title { font-size: 1.6rem; font-weight: 800; color: white; }
+.game-card .stat-pill { background: rgba(255,255,255,0.04); padding: .5rem .75rem; border-radius: .6rem; font-size: .9rem; }
+.game-card .btn-primary { background: linear-gradient(90deg,#11b4d4,#3dd2f0); color: #06121a; padding: .6rem 1rem; border-radius: .9rem; font-weight: 700; }
+.game-card .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.06); padding: .5rem .9rem; border-radius: .75rem; color: #cfeff5; }
+.options-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: .75rem; margin-top: 1rem; }
+.option-btn { padding: 1rem; border-radius: .75rem; background: rgba(255,255,255,0.03); color: #e6f7fb; font-weight: 700; }
+.option-btn.correct { background: linear-gradient(90deg,#16a34a,#22c55e); color: white; }
+.option-btn.wrong { background: linear-gradient(90deg,#ef4444,#dc2626); color: white; }
+.memory-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: .6rem; }
+.memory-card { aspect-ratio: 1 / 1; border-radius: .75rem; background: rgba(255,255,255,0.02); display:flex; align-items:center; justify-content:center; font-size: 1.6rem; }
+@media (max-width: 768px) {
+  .game-card { padding: 1rem; }
+  .options-grid { grid-template-columns: 1fr; }
+  .memory-grid { grid-template-columns: repeat(3,1fr); }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-5xl">
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl md:text-3xl font-black tracking-tight">
+            {% if game_type == 'memory' %}بازی حافظه{% elif game_type == 'math' %}بازی ریاضی{% elif game_type == 'word' %}بازی کلمات{% elif game_type == 'puzzle' %}پازل لغزشی{% elif game_type == 'focus' %}تمرکز و واکنش{% endif %}
+        </h1>
+        <a href="{% url 'games:list' %}" class="text-sm text-text-secondary hover:underline">بازگشت به لیست بازی‌ها →</a>
+    </div>
+
+    <div id="gameRoot" class="rounded-2xl bg-white dark:bg-card-dark p-6 shadow-md border border-[#234248]/20"></div>
+    <div class="mt-4 flex items-center justify-between">
+        <div id="hud" class="flex items-center gap-3 text-sm">
+            <span class="inline-flex items-center gap-1 rounded bg-[#111f22]/5 px-2 py-1 text-slate-700 dark:text-text-secondary"><span class="material-symbols-outlined text-[18px]">timer</span><span id="hudTime">00:00</span></span>
+            <span class="inline-flex items-center gap-1 rounded bg-[#111f22]/5 px-2 py-1 text-slate-700 dark:text-text-secondary"><span class="material-symbols-outlined text-[18px]">stadia_controller</span><span id="hudMoves">0 حرکت</span></span>
+            <span class="inline-flex items-center gap-1 rounded bg-[#111f22]/5 px-2 py-1 text-slate-700 dark:text-text-secondary"><span class="material-symbols-outlined text-[18px]">trophy</span><span id="hudScore">امتیاز: 0</span></span>
+        </div>
+        <button id="restartBtn" class="rounded-lg bg-primary px-4 py-2 text-black text-sm font-bold hover:brightness-110">شروع مجدد</button>
+    </div>
+</div>
+
+{% csrf_token %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Utilities
+const hudTime = document.getElementById('hudTime');
+const hudMoves = document.getElementById('hudMoves');
+const hudScore = document.getElementById('hudScore');
+const restartBtn = document.getElementById('restartBtn');
+const root = document.getElementById('gameRoot');
+let timerInterval = null;
+let startTime = null;
+let moves = 0;
+let score = 0;
+
+function resetHUD() {
+  startTime = Date.now();
+  moves = 0;
+  score = 0;
+  hudMoves.textContent = '0 حرکت';
+  hudScore.textContent = 'امتیاز: 0';
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    const diff = Math.floor((Date.now() - startTime) / 1000);
+    const mm = String(Math.floor(diff / 60)).padStart(2, '0');
+    const ss = String(diff % 60).padStart(2, '0');
+    hudTime.textContent = `${mm}:${ss}`;
+  }, 200);
+}
+
+function endGame(baseScore = 100) {
+  // Basic scoring: base minus time and moves penalties, min 0
+  const timePenalty = Math.floor((Date.now() - startTime) / 1000);
+  score = Math.max(0, baseScore - timePenalty - Math.floor(moves * 0.5));
+  hudScore.textContent = 'امتیاز: ' + score;
+  clearInterval(timerInterval);
+  saveScore(score);
+  const banner = document.createElement('div');
+  banner.className = 'mt-4 rounded-xl border border-[#234248]/30 bg-[#111f22]/5 p-4 text-center';
+  banner.innerHTML = `<div class="text-lg font-bold">بازی به پایان رسید!</div><div class="text-sm text-text-secondary mt-1">امتیاز شما: ${score}</div>`;
+  root.appendChild(banner);
+}
+
+function getCSRFToken() {
+  const name = 'csrftoken';
+  const cookies = document.cookie.split(';');
+  for (let c of cookies) {
+    c = c.trim();
+    if (c.startsWith(name + '=')) return c.substring(name.length + 1);
+  }
+  return '';
+}
+
+function saveScore(score) {
+  fetch("{% url 'games:save_score' %}", {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'X-CSRFToken': getCSRFToken(),
+    },
+    body: new URLSearchParams({
+      game_type: "{{ game_type }}",
+      score: String(score),
+      level: '1',
+    }),
+  }).then(r => r.json()).then(data => {
+    // Optionally show a toast
+    const toast = document.createElement('div');
+    toast.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 rounded-lg bg-primary text-black px-4 py-2 shadow';
+    toast.textContent = data.success ? 'امتیاز ذخیره شد 🎉' : 'خطا در ذخیره امتیاز';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 1800);
+  }).catch(() => {});
+}
+
+// Games
+function renderMemoryGame() {
+  // prettier memory layout using shared .game-card styles
+  const icons = ['🍎','🍊','🍇','🍉','🍒','🥝'];
+  const deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+  const container = document.createElement('div');
+  container.className = 'game-card';
+  container.innerHTML = `
+    <div class="flex items-center justify-between mb-4">
+      <div class="game-title">🎴 بازی حافظه</div>
+      <div class="flex items-center gap-2">
+        <div class="stat-pill">حرکات: <span id="memMoves">0</span></div>
+        <div class="stat-pill">جفت‌ها: <span id="memMatches">0</span></div>
+      </div>
+    </div>
+    <div id="memGrid" class="memory-grid"></div>
+    <div class="mt-4 flex justify-center gap-3">
+      <button class="btn-primary" id="memRestart">شروع مجدد</button>
+      <button class="btn-ghost" id="memHint">نمایش لحظه‌ای</button>
+    </div>
+  `;
+
+  root.innerHTML = '';
+  root.appendChild(container);
+
+  const gridEl = container.querySelector('#memGrid');
+  let first = null, lock = false, matched = 0, movesLocal = 0;
+  function renderDeck() {
+    gridEl.innerHTML = '';
+    deck.forEach((sym, idx) => {
+      const card = document.createElement('button');
+      card.className = 'memory-card';
+      card.dataset.value = sym;
+      card.dataset.flipped = 'false';
+      card.textContent = '❓';
+      card.addEventListener('click', () => {
+        if (lock || card.dataset.flipped === 'true') return;
+        movesLocal++; document.getElementById('memMoves').textContent = movesLocal;
+        moves++; hudMoves.textContent = moves + ' حرکت';
+        card.dataset.flipped = 'true';
+        card.textContent = sym;
+        if (!first) { first = card; return; }
+        if (first.dataset.value === sym) {
+          matched += 2;
+          document.getElementById('memMatches').textContent = matched/2;
+          first.classList.add('matched'); card.classList.add('matched');
+          first = null;
+          if (matched === deck.length) endGame(300);
+        } else {
+          lock = true;
+          setTimeout(() => {
+            card.dataset.flipped = 'false'; card.textContent = '❓';
+            if (first) { first.dataset.flipped = 'false'; first.textContent = '❓'; }
+            first = null; lock = false;
+          }, 800);
+        }
+      });
+      gridEl.appendChild(card);
+    });
+  }
+
+  container.querySelector('#memRestart').addEventListener('click', () => {
+    // reshuffle
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    first = null; lock = false; matched = 0; movesLocal = 0;
+    document.getElementById('memMoves').textContent = '0';
+    document.getElementById('memMatches').textContent = '0';
+    renderDeck();
+  });
+  container.querySelector('#memHint').addEventListener('click', () => {
+    // briefly reveal
+    const cards = Array.from(gridEl.children);
+    cards.forEach(c => c.textContent = c.dataset.value);
+    setTimeout(() => cards.forEach(c => { if (c.dataset.flipped === 'false') c.textContent = '❓'; }), 700);
+  });
+
+  renderDeck();
+}
+
+function renderMathGame() {
+  const container = document.createElement('div');
+  container.className = 'game-card';
+  container.innerHTML = `
+    <div class="flex items-center justify-between mb-4">
+      <div class="game-title">➗ چالش ریاضی</div>
+      <div class="flex gap-3">
+        <div class="stat-pill">سوال: <span id="mathQNum">0/10</span></div>
+        <div class="stat-pill">صحیح: <span id="mathCorrect">0</span></div>
+      </div>
+    </div>
+    <div class="math-display" id="mathInner">
+      <div class="math-question" id="mathQ">آماده‌اید؟</div>
+      <div id="mathAnswerArea"></div>
+    </div>
+    <div class="mt-4 text-center"><button class="btn-primary" id="mathStart">شروع بازی</button></div>
+  `;
+
+  root.innerHTML = '';
+  root.appendChild(container);
+
+  let mode = 'easy', currentQuestion = 0, correct = 0, total = 10, currentAnswer = null, qStart = 0;
+  function setQuestion() {
+    currentQuestion++;
+    document.getElementById('mathQNum').textContent = `${currentQuestion}/${total}`;
+    const a = Math.floor(Math.random()*20)+1;
+    const b = Math.floor(Math.random()*20)+1;
+    const ops = ['+','-','×'];
+    const op = ops[Math.floor(Math.random()*ops.length)];
+    currentAnswer = (op === '+') ? (a+b) : (op === '-') ? (a-b) : (a*b);
+    document.getElementById('mathQ').textContent = `${a} ${op} ${b} = ؟`;
+    document.getElementById('mathAnswerArea').innerHTML = `<input id="mathInput" class="answer-input" type="number" placeholder="؟">`;
+    qStart = Date.now();
+  }
+
+  container.querySelector('#mathStart').addEventListener('click', () => {
+    currentQuestion = 0; correct = 0; score = 0; moves = 0; hudMoves.textContent = '0 حرکت'; hudScore.textContent = 'امتیاز: 0';
+    setQuestion();
+  });
+
+  container.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && document.getElementById('mathInput')) {
+      const val = parseInt(document.getElementById('mathInput').value);
+      const timeBonus = Math.max(0, 10 - Math.floor((Date.now()-qStart)/1000));
+      if (val === currentAnswer) { correct++; score += 10 + timeBonus; document.getElementById('mathCorrect').textContent = correct; }
+      moves++; hudMoves.textContent = moves + ' حرکت';
+      if (currentQuestion >= total) { hudScore.textContent = 'امتیاز: ' + score; endGame(100 + correct*5); }
+      else setQuestion();
+    }
+  });
+}
+
+function renderWordGame() {
+  const words = ['زندگی','موفقیت','تمرکز','یادگیری','ورزش','کتاب','سلامتی','انگیزه','هدف','دوستی'];
+  const src = words[Math.floor(Math.random()*words.length)];
+  const scrambled = src.split('').sort(() => Math.random() - 0.5).join('');
+  const container = document.createElement('div');
+  container.className = 'game-card';
+  container.innerHTML = `
+    <div class="flex items-center justify-between mb-4">
+      <div class="game-title">📝 بازی کلمه</div>
+      <div class="stat-pill">امتیاز: <span id="wordScore">0</span></div>
+    </div>
+    <div class="text-center">
+      <div class="text-2xl font-bold tracking-wider mb-3" id="scrambled">${scrambled}</div>
+      <input id="wordGuess" class="rounded-lg border px-3 py-2 w-64 text-center" placeholder="کلمه را وارد کنید">
+      <div class="mt-4"><button class="btn-primary" id="wordCheck">بررسی</button></div>
+    </div>
+  `;
+
+  root.innerHTML = '';
+  root.appendChild(container);
+
+  container.querySelector('#wordCheck').addEventListener('click', () => {
+    moves++; hudMoves.textContent = moves + ' حرکت';
+    const guess = container.querySelector('#wordGuess').value.trim();
+    if (guess === src) {
+      score += 150; hudScore.textContent = 'امتیاز: ' + score; document.getElementById('wordScore').textContent = score; endGame(180);
+    } else {
+      const scrambledEl = container.querySelector('#scrambled');
+      scrambledEl.classList.add('text-rose-500'); setTimeout(() => scrambledEl.classList.remove('text-rose-500'), 700);
+    }
+  });
+}
+
+function renderPuzzleGame() {
+  const size = 4;
+  const tiles = Array.from({length: size*size-1}, (_,i)=> i+1);
+  tiles.push(null);
+  // shuffle
+  for (let i=tiles.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+  }
+  const container = document.createElement('div');
+  container.className = 'game-card';
+  container.innerHTML = `
+    <div class="flex items-center justify-between mb-4">
+      <div class="game-title">🔢 پازل ۱۵</div>
+      <div class="stat-pill">حرکات: <span id="puzzleMoves">0</span></div>
+    </div>
+    <div id="puzzleGrid" class="puzzle-grid" style="display:grid; grid-template-columns: repeat(4,1fr); gap: .5rem;"></div>
+    <div class="mt-4 flex justify-center gap-3"><button class="btn-primary" id="puzzleNew">بازی جدید</button>
+    <button class="btn-ghost" id="puzzleSolve">حل سریع</button></div>
+  `;
+
+  root.innerHTML = '';
+  root.appendChild(container);
+
+  const gridEl = container.querySelector('#puzzleGrid');
+  function render() {
+    gridEl.innerHTML = '';
+    tiles.forEach((num, idx) => {
+      const tile = document.createElement('div');
+      tile.className = num === 0 ? 'puzzle-tile empty' : 'puzzle-tile';
+      tile.textContent = num === 0 ? '' : num;
+      tile.addEventListener('click', () => moveTile(idx));
+      gridEl.appendChild(tile);
+    });
+    document.getElementById('puzzleMoves').textContent = moves;
+  }
+
+  function moveTile(pos) {
+    const valid = getValidMoves();
+    if (!valid.includes(pos)) return;
+    moves++; hudMoves.textContent = moves + ' حرکت';
+    [tiles[emptyPos], tiles[pos]] = [tiles[pos], tiles[emptyPos]];
+    emptyPos = pos;
+    render();
+    if (isSolved()) endGame(200);
+  }
+
+  function getValidMoves(){
+    const row = Math.floor(emptyPos / 4);
+    const col = emptyPos % 4;
+    const moves = [];
+    if (row > 0) moves.push(emptyPos - 4);
+    if (row < 3) moves.push(emptyPos + 4);
+    if (col > 0) moves.push(emptyPos - 1);
+    if (col < 3) moves.push(emptyPos + 1);
+    return moves;
+  }
+
+  function isSolved() {
+    for (let i = 0; i < 15; i++) {
+      if (tiles[i] !== i + 1) return false;
+    }
+    return tiles[15] === 0;
+  }
+
+  container.querySelector('#puzzleNew').addEventListener('click', () => {
+    // reshuffle with 30 moves
+    for (let i=0;i<30;i++){ const v = getValidMoves(); const m = v[Math.floor(Math.random()*v.length)]; [tiles[emptyPos], tiles[m]] = [tiles[m], tiles[emptyPos]]; emptyPos = m; }
+    moves = 0; hudMoves.textContent = '0 حرکت'; render();
+  });
+  container.querySelector('#puzzleSolve').addEventListener('click', () => { tiles = Array.from({length:16}, (_,i)=> i===15?0:i+1); emptyPos = 15; render(); });
+
+  // init vars
+  let emptyPos = tiles.indexOf(null);
+  render();
+}
+
+function renderFocusGame() {
+  const container = document.createElement('div');
+  container.className = 'game-card';
+  container.innerHTML = `
+    <div class="flex items-center justify-between mb-4">
+      <div class="game-title">⚡ تمرکز و واکنش</div>
+      <div class="stat-pill">دور: <span id="focusRound">0</span></div>
+    </div>
+    <div id="focusArea" class="reaction-area" style="min-height:220px; border-radius:.75rem; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.02);">
+      <div class="message" id="focusMessage">روی صفحه کلیک کنید تا شروع شود</div>
+    </div>
+    <div class="mt-4 flex justify-center gap-3"><button class="btn-primary" id="focusReset">شروع مجدد</button></div>
+  `;
+
+  root.innerHTML = '';
+  root.appendChild(container);
+
+  let gameState = 'idle', startTime = 0, timeout = null, attemptsList = [];
+  const area = container.querySelector('#focusArea');
+  const message = container.querySelector('#focusMessage');
+
+  area.addEventListener('click', () => {
+    if (gameState === 'idle') startWaiting();
+    else if (gameState === 'waiting') tooEarly();
+    else if (gameState === 'ready') recordReaction();
+  });
+
+  function startWaiting() {
+    gameState = 'waiting'; area.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)'; message.textContent = 'صبر کنید...';
+    const delay = 1000 + Math.random()*2500; timeout = setTimeout(showTarget, delay);
+  }
+  function showTarget() {
+    gameState = 'ready'; area.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)'; startTime = Date.now(); message.textContent = 'کلیک کنید!';
+  }
+  function tooEarly() { clearTimeout(timeout); gameState='idle'; area.style.background=''; message.textContent='❌ خیلی زود بود! دوباره تلاش کنید'; setTimeout(()=>message.textContent='روی صفحه کلیک کنید', 1500); }
+  function recordReaction() { const reactionTime = Date.now() - startTime; attemptsList.push(reactionTime); gameState='idle'; area.style.background=''; message.textContent = `✅ ${reactionTime}ms`; moves++; hudMoves.textContent = moves + ' حرکت'; updateFocusStats(); if (attemptsList.length >= 5) { const avg = Math.round(attemptsList.reduce((a,b)=>a+b)/attemptsList.length); score = Math.max(0, 1000 - avg); hudScore.textContent = 'امتیاز: ' + score; saveScore('focus', score); } }
+  function updateFocusStats(){ container.querySelector('#focusRound').textContent = attemptsList.length; }
+
+  container.querySelector('#focusReset').addEventListener('click', () => { clearTimeout(timeout); attemptsList = []; gameState='idle'; area.style.background=''; message.textContent='روی صفحه کلیک کنید تا شروع شود'; hudMoves.textContent = '0 حرکت'; hudScore.textContent = 'امتیاز: 0'; });
+
+  // initial state
+  message.textContent = 'روی صفحه کلیک کنید تا شروع شود';
+}
+
+function startGame() {
+  resetHUD();
+  const typ = "{{ game_type }}";
+  if (typ === 'memory') renderMemoryGame();
+  else if (typ === 'math') renderMathGame();
+  else if (typ === 'word') renderWordGame();
+  else if (typ === 'puzzle') renderPuzzleGame();
+  else if (typ === 'focus') renderFocusGame();
+}
+restartBtn.addEventListener('click', startGame);
+startGame();
+</script>
+{% endblock %}

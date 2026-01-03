@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}پیام‌های شخصی{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">پیام‌های شخصی</h1>
+    <a href="{% url 'quotes:personal_message_create' %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+        افزودن پیام جدید
+    </a>
+</div>
+
+<!-- Today's Message -->
+{% if today_message %}
+<div class="bg-gradient-to-r from-pink-500 to-red-500 text-white rounded-lg shadow-lg p-8 mb-6">
+    <h2 class="text-2xl font-bold mb-4">پیام امروز</h2>
+    <p class="text-xl leading-relaxed">{{ today_message.message }}</p>
+    <p class="text-sm opacity-90 mt-4">{{ today_message.date }}</p>
+</div>
+{% endif %}
+
+<!-- Past Messages -->
+{% if messages %}
+<div class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-2xl font-bold mb-4">پیام‌های قبلی</h2>
+    <div class="space-y-4">
+        {% for message in messages %}
+        <div class="border-r-4 border-pink-500 pr-4 py-2">
+            <p class="text-gray-800 mb-2">{{ message.message|linebreaks }}</p>
+            <p class="text-sm text-gray-500">{{ message.date }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+

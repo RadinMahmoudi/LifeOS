@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}چالش‌های هفتگی{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">چالش‌های هفتگی</h1>
+    <a href="{% url 'goals:challenge_create' %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+        افزودن چالش جدید
+    </a>
+</div>
+
+<!-- Current Challenge -->
+{% if current_challenge %}
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+    <h2 class="text-2xl font-bold mb-4">چالش هفته جاری</h2>
+    <h3 class="text-xl font-semibold mb-2">{{ current_challenge.title }}</h3>
+    <p class="text-gray-600 mb-4">{{ current_challenge.description }}</p>
+    <div class="w-full bg-gray-200 rounded-full h-4 mb-2">
+        <div class="bg-blue-600 h-4 rounded-full" style="width: {{ current_challenge.get_progress_percentage }}%"></div>
+    </div>
+    <div class="flex justify-between text-sm text-gray-600">
+        <span>{{ current_challenge.current_value }} / {{ current_challenge.target_value }}</span>
+        <span>{{ current_challenge.get_progress_percentage }}%</span>
+    </div>
+    <p class="text-sm text-gray-500 mt-2">هفته: {{ current_challenge.week_start }} تا {{ current_challenge.week_end }}</p>
+    <p class="text-sm text-blue-600 mt-2">امتیاز: {{ current_challenge.points }}</p>
+</div>
+{% endif %}
+
+<!-- Past Challenges -->
+{% if past_challenges %}
+<div class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-2xl font-bold mb-4">چالش‌های گذشته</h2>
+    <div class="space-y-4">
+        {% for challenge in past_challenges %}
+        <div class="border border-gray-200 rounded-lg p-4">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="text-lg font-semibold">{{ challenge.title }} {% if challenge.is_completed %}✓{% endif %}</h3>
+            </div>
+            <p class="text-gray-600 text-sm mb-2">{{ challenge.description|truncatewords:20 }}</p>
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                <div class="bg-{% if challenge.is_completed %}green{% else %}gray{% endif %}-600 h-2 rounded-full" style="width: {{ challenge.get_progress_percentage }}%"></div>
+            </div>
+            <p class="text-xs text-gray-500">هفته: {{ challenge.week_start }} تا {{ challenge.week_end }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+

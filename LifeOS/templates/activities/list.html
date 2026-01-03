@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}فعالیت‌ها{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">فعالیت‌ها</h1>
+    <a href="{% url 'activities:create' %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+        افزودن فعالیت جدید
+    </a>
+</div>
+
+<!-- Filters -->
+<div class="bg-white rounded-lg shadow p-4 mb-6">
+    <form method="get" class="flex flex-wrap gap-4">
+        <select name="activity_type" class="form-select border rounded px-3 py-2">
+            <option value="">همه انواع</option>
+            {% for type in activity_types %}
+            <option value="{{ type.id }}" {% if request.GET.activity_type == type.id|stringformat:"s" %}selected{% endif %}>
+                {{ type.name }}
+            </option>
+            {% endfor %}
+        </select>
+        <input type="date" name="date_from" value="{{ request.GET.date_from }}" class="border rounded px-3 py-2" placeholder="از تاریخ">
+        <input type="date" name="date_to" value="{{ request.GET.date_to }}" class="border rounded px-3 py-2" placeholder="تا تاریخ">
+        <button type="submit" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">فیلتر</button>
+        <a href="{% url 'activities:list' %}" class="bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500">پاک کردن</a>
+    </form>
+</div>
+
+<!-- Statistics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+    <div class="bg-white rounded-lg shadow p-4">
+        <h3 class="text-gray-600 mb-2">تعداد فعالیت‌ها</h3>
+        <p class="text-2xl font-bold text-blue-600">{{ total_activities }}</p>
+    </div>
+    <div class="bg-white rounded-lg shadow p-4">
+        <h3 class="text-gray-600 mb-2">مجموع دقایق</h3>
+        <p class="text-2xl font-bold text-green-600">{{ total_minutes }}</p>
+    </div>
+    <div class="bg-white rounded-lg shadow p-4">
+        <h3 class="text-gray-600 mb-2">مجموع ساعات</h3>
+        <p class="text-2xl font-bold text-purple-600">{{ total_hours }}</p>
+    </div>
+</div>
+
+<!-- Activities List -->
+<div class="bg-white rounded-lg shadow">
+    <div class="p-4">
+        <h2 class="text-xl font-bold mb-4">لیست فعالیت‌ها</h2>
+        {% if activities %}
+        <div class="space-y-4">
+            {% for activity in activities %}
+            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-lg font-semibold">{{ activity.title }}</h3>
+                        <p class="text-gray-600 mt-1">{{ activity.description|truncatewords:20 }}</p>
+                        <div class="flex gap-4 mt-2 text-sm text-gray-500">
+                            <span>نوع: {{ activity.activity_type.name }}</span>
+                            <span>مدت: {{ activity.duration_minutes }} دقیقه ({{ activity.get_duration_hours }} ساعت)</span>
+                            <span>تاریخ: {{ activity.date }}</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="{% url 'activities:edit' activity.pk %}" class="text-blue-600 hover:underline">ویرایش</a>
+                        <a href="{% url 'activities:delete' activity.pk %}" class="text-red-600 hover:underline">حذف</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-gray-500 text-center py-8">هیچ فعالیتی یافت نشد.</p>
+        {% endif %}
+    </div>
+</div>
+
+<a href="{% url 'activities:statistics' %}" class="block mt-6 text-center text-blue-600 hover:underline">
+    مشاهده آمار و نمودارها →
+</a>
+{% endblock %}
+

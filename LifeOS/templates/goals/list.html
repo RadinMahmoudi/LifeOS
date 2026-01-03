@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}اهداف{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">اهداف</h1>
+    <a href="{% url 'goals:create' %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+        افزودن هدف جدید
+    </a>
+</div>
+
+<!-- Filter Tabs -->
+<div class="bg-white rounded-lg shadow p-4 mb-6">
+    <div class="flex gap-4">
+        <a href="{% url 'goals:list' %}" class="px-4 py-2 {% if not selected_type %}bg-blue-600 text-white{% else %}text-gray-600 hover:bg-gray-100{% endif %} rounded">
+            همه
+        </a>
+        <a href="{% url 'goals:list' %}?type=short" class="px-4 py-2 {% if selected_type == 'short' %}bg-blue-600 text-white{% else %}text-gray-600 hover:bg-gray-100{% endif %} rounded">
+            کوتاه مدت
+        </a>
+        <a href="{% url 'goals:list' %}?type=long" class="px-4 py-2 {% if selected_type == 'long' %}bg-blue-600 text-white{% else %}text-gray-600 hover:bg-gray-100{% endif %} rounded">
+            بلند مدت
+        </a>
+    </div>
+</div>
+
+<!-- Active Goals -->
+{% if active_goals %}
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+    <h2 class="text-2xl font-bold mb-4">اهداف فعال</h2>
+    <div class="space-y-4">
+        {% for goal in active_goals %}
+        <div class="border border-gray-200 rounded-lg p-4">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="text-lg font-semibold">{{ goal.title }}</h3>
+                <div class="flex gap-2">
+                    <a href="{% url 'goals:detail' goal.pk %}" class="text-blue-600 hover:underline">مشاهده</a>
+                    <a href="{% url 'goals:edit' goal.pk %}" class="text-green-600 hover:underline">ویرایش</a>
+                </div>
+            </div>
+            <p class="text-gray-600 mb-3">{{ goal.description|truncatewords:30 }}</p>
+            {% if goal.target_value %}
+            <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                <div class="bg-blue-600 h-3 rounded-full" style="width: {{ goal.get_progress_percentage }}%"></div>
+            </div>
+            <p class="text-sm text-gray-600">{{ goal.current_value }} / {{ goal.target_value }} ({{ goal.get_progress_percentage }}%)</p>
+            {% endif %}
+            <p class="text-sm text-gray-500 mt-2">مهلت: {{ goal.target_date }} - روزهای باقی‌مانده: {{ goal.days_remaining }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Completed Goals -->
+{% if completed_goals %}
+<div class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-2xl font-bold mb-4">اهداف تکمیل شده</h2>
+    <div class="space-y-4">
+        {% for goal in completed_goals %}
+        <div class="border border-green-200 bg-green-50 rounded-lg p-4">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="text-lg font-semibold">{{ goal.title }} ✓</h3>
+                <a href="{% url 'goals:detail' goal.pk %}" class="text-blue-600 hover:underline">مشاهده</a>
+            </div>
+            <p class="text-gray-600">{{ goal.description|truncatewords:30 }}</p>
+            <p class="text-sm text-green-600 mt-2">تکمیل شده در: {{ goal.completed_at|date:"Y/m/d" }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if not active_goals and not completed_goals %}
+<div class="bg-white rounded-lg shadow p-8 text-center">
+    <p class="text-gray-500">هیچ هدفی ثبت نشده است.</p>
+</div>
+{% endif %}
+{% endblock %}
+

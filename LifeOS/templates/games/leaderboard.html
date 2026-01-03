@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}جدول امتیازات{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">جدول امتیازات</h1>
+
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+    <div class="flex gap-4 mb-4">
+        <a href="{% url 'games:leaderboard' %}?game_type=memory" class="px-4 py-2 {% if game_type == 'memory' %}bg-blue-600 text-white{% else %}bg-gray-200 text-gray-700{% endif %} rounded">
+            حافظه
+        </a>
+        <a href="{% url 'games:leaderboard' %}?game_type=math" class="px-4 py-2 {% if game_type == 'math' %}bg-blue-600 text-white{% else %}bg-gray-200 text-gray-700{% endif %} rounded">
+            ریاضی
+        </a>
+        <a href="{% url 'games:leaderboard' %}?game_type=word" class="px-4 py-2 {% if game_type == 'word' %}bg-blue-600 text-white{% else %}bg-gray-200 text-gray-700{% endif %} rounded">
+            کلمات
+        </a>
+    </div>
+    
+    {% if scores %}
+    <div class="overflow-x-auto">
+        <table class="min-w-full">
+            <thead>
+                <tr class="border-b">
+                    <th class="text-right py-3 px-4">رتبه</th>
+                    <th class="text-right py-3 px-4">نام کاربری</th>
+                    <th class="text-right py-3 px-4">امتیاز</th>
+                    <th class="text-right py-3 px-4">سطح</th>
+                    <th class="text-right py-3 px-4">تاریخ</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for score in scores %}
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="py-3 px-4">{{ forloop.counter }}</td>
+                    <td class="py-3 px-4">{{ score.user.username }}</td>
+                    <td class="py-3 px-4 font-bold text-blue-600">{{ score.score }}</td>
+                    <td class="py-3 px-4">{{ score.level }}</td>
+                    <td class="py-3 px-4 text-sm text-gray-600">{{ score.date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-gray-500 text-center py-8">هنوز امتیازی ثبت نشده است.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
